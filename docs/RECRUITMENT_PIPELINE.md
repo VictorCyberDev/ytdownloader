@@ -1,18 +1,21 @@
 # Recruitment pipeline — organizations and partner prospects
 
 Snapshot: 2026-12-23
-Status: 5 initial interview invitations prepared as Gmail drafts; none sent. No interview has been completed.
+Status: 5 tailored research invitations sent from the connected Gmail account. Delivery is not independently confirmed; no interview has been completed.
 
-| Organization | Why it is relevant | Public contact route verified | Draft status |
+| Organization | Why it is relevant | Contact | Status |
 |---|---|---|---|
-| University of Lagos — Dean of Student Affairs | Student-support office; potentially relevant for student applicant interviews and campus distribution | dsa@unilag.edu.ng; official UNILAG leadership directory | Draft created; not sent |
-| HALI Access Network | Network connecting access organizations, universities and African applicants across multiple countries | info@haliaccess.org; official contact page | Draft created; not sent |
-| i-Scholar Initiative | Mentors and prepares African graduate scholarship applicants; strong fit for repeat application workflows | info@ischolarinitiative.org; official contact page | Draft created; not sent |
-| ScholAfrik | African student network with community and organization-partner workflows | support@scholafrik.com; official contact page and partner application | Draft created; not sent |
-| Rex Mafiana Foundation | Nigerian education and scholarship programme; potential scholarship-provider perspective | info@rexmafianafoundation.org; official scholarship page | Draft created; not sent |
+| University of Lagos — Dean of Student Affairs | Student-support office; applicant research and campus distribution | dsa@unilag.edu.ng | Sent; awaiting response |
+| HALI Access Network | Pan-African access-organization network | info@haliaccess.org | Sent; awaiting response |
+| i-Scholar Initiative | Graduate scholarship mentoring and application preparation | info@ischolarinitiative.org | Sent; awaiting response |
+| ScholAfrik | Student community and opportunity distribution | support@scholafrik.com | Sent; awaiting response |
+| Rex Mafiana Foundation | Scholarship-provider and applicant-support perspective | info@rexmafianafoundation.org | Sent; awaiting response |
 
 ## Why these five
-The list deliberately includes a university student-support office, a pan-African access network, a graduate scholarship mentoring organization, a student community platform, and a scholarship provider. They represent different distribution and operational models rather than five copies of the same type of organization.
+The list deliberately includes a university student-support office, a pan-African access network, a graduate scholarship mentoring organization, a student community platform, and a scholarship provider. They represent different distribution and operational models.
+
+## Invitation content
+Each email requests a 25–30 minute exploratory research conversation, asks for referral to the most relevant staff member if needed, clarifies that this is not a sales pitch, and states that no student records or private application files are requested.
 
 ## Sources
 - UNILAG leadership directory: https://unilag.edu.ng/leadership-officers-and-dean/
@@ -23,16 +26,16 @@ The list deliberately includes a university student-support office, a pan-Africa
 - ScholAfrik partner flow: https://www.scholafrik.com/partners/apply
 - Rex Mafiana scholarship contact: https://www.rexmafianafoundation.org/donate-page/scholarships/
 
-## Next actions
-1. Owner reviews and approves the five drafts before sending.
-2. Send only through the connected, authorized sender; honor replies, refusals and opt-outs.
-3. Ask each organization to nominate one relevant staff member for a 25–40 minute interview.
-4. Recruit 10 applicants separately through an opt-in invitation to Providia users and permission-based communities. Do not expose or share user contact details with partners.
-5. Record interview completion, consent, segment, observed behaviour, exact pain, workaround, frequency, consequences and concrete next-step commitment.
+## Applicant recruitment
+Applicant interviews require explicit opt-in. No applicant contacts have been extracted, disclosed to partners, or contacted through the personal Gmail sender. A separate opt-in invitation must be sent through Providia's authorized user-communication channel after the owner confirms the sender and audience.
+
+## Interview protocol
+For each participant record consent, segment, last real application, last opportunity source, exact task and difficulty, frequency, workaround, time/cost/consequence, evidence of current behaviour, willingness to try a pilot, and a concrete next step. Do not collect passwords, ID documents, financial information, or complete private application files.
 
 ## Current status
 - Applicant interviews completed: 0/10.
 - Organization interviews completed: 0/5.
-- Organization drafts prepared: 5/5.
-- Organization emails sent: 0/5.
+- Organization invitations sent: 5/5.
+- Organization replies received: 0 (at time of snapshot).
+- Applicant opt-in invitations sent: 0.
 - Concierge pilot: not started; dependent on interview evidence.
