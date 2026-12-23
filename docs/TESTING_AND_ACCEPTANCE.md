@@ -1,6 +1,6 @@
 # Testing and acceptance
 
-Status: TESTED — PARTIAL. At commit `9f938c6`, CI passed 3 active Playwright tests against the production static export. These cover a real PNG-to-JPEG conversion, individual/ZIP download events, tested network-request checks, and mobile no-horizontal-overflow. A stronger follow-up test now inspects ZIP contents and duplicate filenames; that run is pending.
+Status: TESTED — PARTIAL. At commit `9f938c6`, CI passed 3 active Playwright tests against the production static export. These cover a real PNG-to-JPEG conversion, individual/ZIP download events, tested network-request checks, and mobile no-horizontal-overflow. The follow-up test inspects ZIP contents and duplicate filenames and passed at commit `0e13afe` (3 active tests passed, 3 skipped by project filtering).
 
 ## Required local commands
 - `npm install`
@@ -33,9 +33,9 @@ Status: TESTED — PARTIAL. At commit `9f938c6`, CI passed 3 active Playwright t
 - [ ] Handle unsupported browser encoders.
 - [ ] Batch processing continues after an individual failure.
 - [ ] Remove file and clear queue.
-- [ ] Download individual output.
+- [x] Download individual output.
 - [ ] ZIP contains every completed output and no failed inputs.
-- [ ] ZIP archive contains valid output bytes and unique entries for duplicate input filenames.
+- [x] ZIP archive contains valid output bytes and unique entries for duplicate input filenames.
 - [ ] Duplicate input names create unique ZIP entry names.
 - [ ] ZIP size guard prevents unsafe in-browser memory use.
 - [ ] Worker crash is surfaced and file can be retried.
