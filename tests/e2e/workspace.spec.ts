@@ -43,6 +43,26 @@ function makeTinyPng() {
 
 const tinyPng = makeTinyPng();
 
+function makeTransparentPng() {
+  const signature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+  const header = Buffer.alloc(13);
+  header.writeUInt32BE(2, 0);
+  header.writeUInt32BE(2, 4);
+  header[8] = 8;
+  header[9] = 6;
+  const pixels = Buffer.from([
+    0, 255, 0, 0, 0, 0, 255, 0, 0,
+    0, 0, 0, 0, 0, 0, 0, 0, 0,
+  ]);
+  return Buffer.concat([
+    signature,
+    pngChunk("IHDR", header),
+    pngChunk("IDAT", deflateSync(pixels)),
+    pngChunk("IEND", Buffer.alloc(0)),
+  ]);
+}
+
+
 test("prepares a real image and offers individual and ZIP downloads", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "chromium");
   await page.goto("/");
@@ -107,4 +127,67 @@ test("keeps the workspace within a mobile viewport", async ({ page }, testInfo) 
     document: document.documentElement.scrollWidth,
   }));
   expect(dimensions.document).toBeLessThanOrEqual(dimensions.viewport);
+});
+
+
+test("uses the user-selected background when converting transparent PNG to JPEG", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium");
+  await page.goto("/");
+  await page.locator("#jpeg-background").evaluate((element) => {
+    const input = element as HTMLInputElement;
+    input.value = "#ff0000";
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+    input.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "transparent.png",
+    mimeType: "image/png",
+    buffer: makeTransparentPng(),
+  });
+  await page.getByRole("button", { name: /Prepare images/ }).click();
+  await expect(page.getByText("Prepared", { exact: true })).toBeVisible({ timeout: 30_000 });
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: /Download ↓/ }).click();
+  const download = await downloadPromise;
+  const stream = await download.createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of stream) chunks.push(Buffer.from(chunk));
+  const bytes = [...Buffer.concat(chunks)];
+  const pixel = await page.evaluate(async (data) => {
+    const blob = new Blob([new Uint8Array(data)], { type: "image/jpeg" });
+    const bitmap = await createImageBitmap(blob);
+    const canvas = document.createElement("canvas");
+    canvas.width = bitmap.width;
+    canvas.height = bitmap.height;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Canvas context unavailable");
+    context.drawImage(bitmap, 0, 0);
+    bitmap.close();
+    return Array.from(context.getImageData(0, 0, 1, 1).data);
+  }, bytes);
+  expect(pixel[0]).toBeGreaterThan(180);
+  expect(pixel[1]).toBeLessThan(100);
+  expect(pixel[2]).toBeLessThan(100);
+});
+
+test("revokes preview object URLs when a file is removed", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium");
+  await page.addInitScript(() => {
+    const trackedWindow = window as typeof window & { __revokedUrls: string[] };
+    trackedWindow.__revokedUrls = [];
+    const revoke = URL.revokeObjectURL.bind(URL);
+    URL.revokeObjectURL = (url: string) => {
+      trackedWindow.__revokedUrls.push(url);
+      revoke(url);
+    };
+  });
+  await page.goto("/");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "tiny.png",
+    mimeType: "image/png",
+    buffer: tinyPng,
+  });
+  await page.getByRole("button", { name: "Remove tiny.png" }).click();
+  const revoked = await page.evaluate(() => (window as typeof window & { __revokedUrls: string[] }).__revokedUrls);
+  expect(revoked).toHaveLength(1);
 });
