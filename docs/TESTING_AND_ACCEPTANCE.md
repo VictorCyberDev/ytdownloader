@@ -1,6 +1,6 @@
 # Testing and acceptance
 
-Status: NOT STARTED. CI workflow added but has not yet run.
+Status: IN PROGRESS. Playwright E2E suite and CI integration added; first run pending.
 
 ## Required local commands
 - `npm install`
@@ -34,6 +34,9 @@ Status: NOT STARTED. CI workflow added but has not yet run.
 - [ ] Remove file and clear queue.
 - [ ] Download individual output.
 - [ ] ZIP contains every completed output and no failed inputs.
+- [ ] Duplicate input names create unique ZIP entry names.
+- [ ] ZIP size guard prevents unsafe in-browser memory use.
+- [ ] Worker crash is surfaced and file can be retried.
 - [ ] Test filenames with Unicode, spaces and duplicate base names.
 - [ ] Verify alpha-to-JPEG background behavior.
 - [ ] Verify output can be decoded by independent tools.
