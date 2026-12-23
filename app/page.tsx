@@ -29,6 +29,7 @@ type WorkerResponse = {
 const ACCEPTED = ["image/jpeg", "image/png", "image/webp"];
 const MAX_FILES = 30;
 const MAX_INPUT_BYTES = 30 * 1024 * 1024;
+const MAX_ZIP_BYTES = 100 * 1024 * 1024;
 const formatLabel = (type: string) => type === "image/jpeg" ? "JPG" : type === "image/png" ? "PNG" : "WebP";
 const formatBytes = (bytes: number) => bytes < 1024 ? `${bytes} B` : bytes < 1024 * 1024 ? `${(bytes / 1024).toFixed(1)} KB` : `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 const extension = (type: string) => type === "image/jpeg" ? "jpg" : type === "image/png" ? "png" : "webp";
@@ -109,9 +110,18 @@ export default function Home() {
     const onMessage = (event: MessageEvent<WorkerResponse>) => {
       if (event.data.id !== job.id) return;
       worker.removeEventListener("message", onMessage);
+      worker.removeEventListener("error", onWorkerError);
       resolve(event.data);
     };
+    const onWorkerError = () => {
+      worker.removeEventListener("message", onMessage);
+      worker.removeEventListener("error", onWorkerError);
+      worker.terminate();
+      workerRef.current = new Worker(new URL("../workers/image.worker.ts", import.meta.url), { type: "module" });
+      resolve({ id: job.id, ok: false, error: "The image processor stopped unexpectedly. The worker has been restarted; try this file again." });
+    };
     worker.addEventListener("message", onMessage);
+    worker.addEventListener("error", onWorkerError, { once: true });
     worker.postMessage({ id: job.id, file: job.file, outputType: format, targetBytes, quality: quality / 100 });
   });
 
@@ -165,6 +175,11 @@ export default function Home() {
 
   const downloadZip = async () => {
     if (!completed.length || zipBusy) return;
+    const zipSize = completed.reduce((sum, job) => sum + (job.outputBytes ?? 0), 0);
+    if (zipSize > MAX_ZIP_BYTES) {
+      setNotice("This batch is too large for a safe in-browser ZIP in the current release. Download completed files individually.");
+      return;
+    }
     setZipBusy(true);
     try {
       const entries: Record<string, Uint8Array> = {};
