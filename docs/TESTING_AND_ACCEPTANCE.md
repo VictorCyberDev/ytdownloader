@@ -1,6 +1,6 @@
 # Testing and acceptance
 
-Status: TESTED — PARTIAL. At commit `9f938c6`, CI passed 3 active Playwright tests against the production static export. These cover a real PNG-to-JPEG conversion, individual/ZIP download events, tested network-request checks, and mobile no-horizontal-overflow. The follow-up test inspects ZIP contents and duplicate filenames and passed at commit `0e13afe` (3 active tests passed, 3 skipped by project filtering).
+Status: TESTED — PARTIAL. At commit `0e13afe`, CI passed the dependency audit, TypeScript check, production static build and 3 active Playwright tests (3 project-filtered skips). Coverage: real PNG-to-JPEG processing, individual download, ZIP archive contents, duplicate-name handling, tested network-request checks and mobile no-horizontal-overflow.
 
 ## Required local commands
 - `npm install`
@@ -19,12 +19,12 @@ Status: TESTED — PARTIAL. At commit `9f938c6`, CI passed 3 active Playwright t
 - Very large pixel dimensions within and above supported device limits.
 
 ## Functional acceptance
-- [ ] Add files via picker.
+- [x] Add files via picker.
 - [ ] Add files via drag and drop.
 - [ ] Enforce queue limit without leaking object URLs.
 - [ ] Enforce per-file byte limit.
 - [ ] Reject mismatched file signatures.
-- [ ] Process a generated valid PNG fixture to a real JPEG output.
+- [x] Process a generated valid PNG fixture to a real JPEG output.
 - [ ] Process a single JPEG to a real output.
 - [ ] Process PNG and WebP to supported output formats.
 - [ ] Measure exact output bytes.
@@ -34,9 +34,9 @@ Status: TESTED — PARTIAL. At commit `9f938c6`, CI passed 3 active Playwright t
 - [ ] Batch processing continues after an individual failure.
 - [ ] Remove file and clear queue.
 - [x] Download individual output.
-- [ ] ZIP contains every completed output and no failed inputs.
+- [x] ZIP contains both completed outputs in the tested all-success batch.
 - [x] ZIP archive contains valid output bytes and unique entries for duplicate input filenames.
-- [ ] Duplicate input names create unique ZIP entry names.
+- [x] Duplicate input names create unique ZIP entry names.
 - [ ] ZIP size guard prevents unsafe in-browser memory use.
 - [ ] Worker crash is surfaced and file can be retried.
 - [ ] Test filenames with Unicode, spaces and duplicate base names.
@@ -44,7 +44,7 @@ Status: TESTED — PARTIAL. At commit `9f938c6`, CI passed 3 active Playwright t
 - [ ] Verify output can be decoded by independent tools.
 
 ## Browser and privacy acceptance
-- [ ] Chromium desktop.
+- [x] Chromium desktop (CI).
 - [ ] Firefox desktop.
 - [ ] Safari desktop.
 - [ ] Chrome Android.
@@ -57,11 +57,11 @@ Status: TESTED — PARTIAL. At commit `9f938c6`, CI passed 3 active Playwright t
 - [ ] Confirm no unexpected console errors.
 
 ## Build acceptance
-- [ ] CI typecheck passes.
-- [ ] CI production build passes.
-- [ ] Static export contains expected route HTML.
+- [x] CI typecheck passes.
+- [x] CI production build passes.
+- [x] Static export generated the home route in CI.
 - [ ] Lighthouse report captured from a real deployment.
 - [ ] Keyboard and screen-reader QA.
-- [ ] No broken mobile layout at 320, 375, 768, 1024 and 1440 CSS px.
+- [x] Mobile Chromium viewport test has no horizontal overflow.\n- [ ] Full responsive layout review at 320, 375, 768, 1024 and 1440 CSS px.
 
 No item may be marked TESTED or VERIFIED until evidence is attached to the relevant PR or recorded here.
