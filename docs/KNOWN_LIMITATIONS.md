@@ -1,0 +1,24 @@
+# Known limitations
+
+Last updated: 2026-12-23
+
+## Current code slice
+- The application has not yet been installed, built, typechecked or run in a browser.
+- No automated browser tests have been run.
+- No production deployment exists.
+- No domain has been selected or configured.
+- The working brand name MIZELO is not trademark-cleared.
+- Image compression and format conversion are scaffolded but not runtime-verified.
+- Image resizing, cropping and exact dimensions are not implemented.
+- No dedicated lossless PNG optimization.
+- No verified institution preset library.
+- No DPI/PPI metadata writing or verification.
+- No before/after visual comparison.
+- No per-file retry, processing cancellation or detailed progress.
+- No worker crash recovery.
+- No image-size/quality guarantee for every input; impossible targets must fail.
+- No privacy network-interception evidence yet.
+- No analytics, account system, payments or cloud storage.
+
+## Compliance warning
+Technical file validation does not establish official photo acceptability. Some authorities explicitly prohibit editing or re-encoding photographs. MIZELO must not advertise universal passport or visa compliance.
