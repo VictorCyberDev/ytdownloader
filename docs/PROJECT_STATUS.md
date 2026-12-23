@@ -27,8 +27,8 @@ Last updated: 2026-12-23
 | Architecture | IMPLEMENTED | Next.js static export, browser Worker, canvas processing and fflate ZIP scaffolded |
 | Application implementation | IMPLEMENTED | Responsive workspace, JPEG/PNG/WebP input/output, target-size compression, batch queue, retry and downloads committed |
 | Typecheck and production build | TESTED | CI passed TypeScript check and static production build |
-| Browser E2E | TESTED — PARTIAL | At commit `9f938c6`, 3 tests passed: real PNG-to-JPEG processing, individual/ZIP download events, tested network-request checks, and mobile no-overflow. 3 tests were skipped by project-specific filtering |
-| ZIP content/duplicate-name E2E | IN PROGRESS | Test now verifies ZIP entries and duplicate filename suffixes; latest rerun pending |
+| Browser E2E | TESTED — PARTIAL | At commit `0e13afe`, 3 active Playwright tests passed: PNG-to-JPEG processing, individual download, ZIP contents and duplicate names, tested network-request checks, and mobile no-overflow. 3 tests were skipped by project-specific filtering |
+| ZIP content/duplicate-name E2E | TESTED | Playwright verified both files are present as unique ZIP entries with non-empty bytes |
 | Privacy verification | IN PROGRESS | E2E observed no non-read HTTP requests and no test filename in request URL/body. Full request-payload inspection and production network audit remain |
 | Deployment | NOT STARTED | No hosting project, production domain or DNS configured; no deployment authorized |
 
