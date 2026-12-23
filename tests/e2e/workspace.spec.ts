@@ -135,10 +135,13 @@ test("uses the user-selected background when converting transparent PNG to JPEG"
   await page.goto("/");
   await page.locator("#jpeg-background").evaluate((element) => {
     const input = element as HTMLInputElement;
-    input.value = "#ff0000";
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value")?.set;
+    if (!setter) throw new Error("Color input value setter unavailable");
+    setter.call(input, "#ff0000");
     input.dispatchEvent(new Event("input", { bubbles: true }));
     input.dispatchEvent(new Event("change", { bubbles: true }));
   });
+  await expect(page.locator("#jpeg-background")).toHaveValue("#ff0000");
   await page.locator('input[type="file"]').setInputFiles({
     name: "transparent.png",
     mimeType: "image/png",
