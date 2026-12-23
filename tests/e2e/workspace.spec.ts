@@ -1,6 +1,7 @@
 import { test, expect } from "@playwright/test";
 
 import { deflateSync } from "node:zlib";
+import { unzipSync } from "fflate";
 
 function crc32(data: Buffer) {
   let crc = 0xffffffff;
@@ -45,18 +46,17 @@ const tinyPng = makeTinyPng();
 test("prepares a real image and offers individual and ZIP downloads", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "chromium");
   await page.goto("/");
-  await page.locator('input[type="file"]').setInputFiles({
-    name: "tiny.png",
-    mimeType: "image/png",
-    buffer: tinyPng,
-  });
+  await page.locator('input[type="file"]').setInputFiles([
+    { name: "tiny.png", mimeType: "image/png", buffer: tinyPng },
+    { name: "tiny.png", mimeType: "image/png", buffer: tinyPng },
+  ]);
 
-  await expect(page.getByText("tiny.png", { exact: true })).toBeVisible();
+  await expect(page.getByText("tiny.png", { exact: true })).toHaveCount(2);
   await page.getByRole("button", { name: /Prepare images/ }).click();
-  await expect(page.getByText("Prepared", { exact: true })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("Prepared", { exact: true })).toHaveCount(2, { timeout: 30_000 });
 
   const individualDownload = page.waitForEvent("download");
-  await page.getByRole("button", { name: /Download ↓/ }).click();
+  await page.getByRole("button", { name: /Download ↓/ }).first().click();
   const file = await individualDownload;
   expect(file.suggestedFilename()).toBe("tiny-mizelo.jpg");
 
@@ -64,6 +64,13 @@ test("prepares a real image and offers individual and ZIP downloads", async ({ p
   await page.getByRole("button", { name: /Download all/ }).click();
   const zip = await zipDownload;
   expect(zip.suggestedFilename()).toBe("mizelo-prepared-images.zip");
+  const zipStream = await zip.createReadStream();
+  const chunks: Buffer[] = [];
+  for await (const chunk of zipStream) chunks.push(Buffer.from(chunk));
+  const archive = unzipSync(Buffer.concat(chunks));
+  expect(Object.keys(archive).sort()).toEqual(["tiny-mizelo-2.jpg", "tiny-mizelo.jpg"]);
+  expect(archive["tiny-mizelo.jpg"].length).toBeGreaterThan(0);
+  expect(archive["tiny-mizelo-2.jpg"].length).toBeGreaterThan(0);
 });
 
 test("does not send image contents to a network endpoint", async ({ page }, testInfo) => {
