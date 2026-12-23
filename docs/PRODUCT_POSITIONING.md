@@ -67,3 +67,34 @@ Privacy statement may say "Your images are processed on this device" only after 
 Successfully prepared files downloaded per week.
 
 Supporting metrics: processing success rate, target-ceiling pass rate, batch completion rate, repeat sessions, time-to-first-download, and privacy-test pass rate. Collect no image content, pixels, EXIF GPS, or original filenames.
+
+
+---
+
+## Strategic reassessment — 2026-12-23
+
+The original "requirements-first + local processing + exact byte measurement + batch" positioning is not defensible on its own. ImgSmaller, PixChop, FormMate, Palz Tools, FormPhotoFit, PhotoKB, Appliory, UploadFixer and others already offer substantial overlap. Browser extensions also detect live upload requirements and fix files locally.
+
+### Decision
+Do not position this as another generic image compressor or application file checker. Do not launch or mass-produce SEO pages on the strength of the current differentiation hypothesis.
+
+### Next hypothesis to validate
+A context-aware application-readiness layer embedded in a platform that already knows the user's application/opportunity:
+- The opportunity or application record supplies the required documents and deadline.
+- Each document slot has explicit, source-backed technical constraints.
+- The user adds the full submission pack once.
+- The product checks completeness, actual format/signature, file size, dimensions, PDF pages and duplicates.
+- Where permitted, it prepares a copy and verifies the output; where alteration is prohibited, it offers check-only and explains why.
+- It tracks readiness and missing items against the specific opportunity rather than offering a generic compressor.
+
+This could gain distribution and context through an existing opportunity/application product. It is not yet proven to be unique: Appliory and other application checkers already cover several of these functions.
+
+### Go/no-go evidence required
+- 10 applicant interviews and 5 institution/organization interviews.
+- At least one distribution partner or owned audience with measurable intent.
+- A pilot workflow with actual portal requirements.
+- Demonstrated completion lift or reduced rejected submissions.
+- Clear willingness-to-pay or partner-funded economics.
+- A competitive audit showing the chosen workflow is materially underserved.
+
+Until those tests pass, keep the existing app as a technical prototype and do not spend on domain, paid hosting, ads, public launch or broad SEO.
