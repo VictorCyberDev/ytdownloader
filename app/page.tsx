@@ -53,12 +53,14 @@ export default function Home() {
   const [zipBusy, setZipBusy] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   const workerRef = useRef<Worker | null>(null);
+  const previewUrlsRef = useRef(new Set<string>());
 
   useEffect(() => {
     workerRef.current = new Worker(new URL("../workers/image.worker.ts", import.meta.url), { type: "module" });
     return () => {
       workerRef.current?.terminate();
-      jobs.forEach((job) => job.previewUrl && URL.revokeObjectURL(job.previewUrl));
+      previewUrlsRef.current.forEach((url) => URL.revokeObjectURL(url));
+      previewUrlsRef.current.clear();
     };
     // Worker lifecycle is intentionally tied to component mount.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -89,7 +91,9 @@ export default function Home() {
         next.push({ id, file, status: "error", error: "The file content does not match its declared image format." });
         continue;
       }
-      next.push({ id, file, status: "ready", previewUrl: URL.createObjectURL(file) });
+      const previewUrl = URL.createObjectURL(file);
+      previewUrlsRef.current.add(previewUrl);
+      next.push({ id, file, status: "ready", previewUrl });
     }
     setJobs((current) => [...current, ...next].slice(0, MAX_FILES));
     setNotice(incomingList.length > available ? `Added ${next.length} file(s). The ${MAX_FILES}-file queue limit was reached; ${incomingList.length - available} file(s) were not added.` : next.length ? `${next.length} file(s) added. Up to ${MAX_FILES} files can be queued.` : "");
@@ -206,11 +210,19 @@ export default function Home() {
 
   const removeJob = (id: string) => setJobs((current) => {
     const job = current.find((item) => item.id === id);
-    if (job?.previewUrl) URL.revokeObjectURL(job.previewUrl);
+    if (job?.previewUrl) {
+      URL.revokeObjectURL(job.previewUrl);
+      previewUrlsRef.current.delete(job.previewUrl);
+    }
     return current.filter((item) => item.id !== id);
   });
   const clearAll = () => {
-    jobs.forEach((job) => job.previewUrl && URL.revokeObjectURL(job.previewUrl));
+    jobs.forEach((job) => {
+      if (job.previewUrl) {
+        URL.revokeObjectURL(job.previewUrl);
+        previewUrlsRef.current.delete(job.previewUrl);
+      }
+    });
     setJobs([]);
     setNotice("");
   };
