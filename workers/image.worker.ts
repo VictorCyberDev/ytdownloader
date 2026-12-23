@@ -4,11 +4,12 @@ type RequestMessage = {
   outputType: "image/jpeg" | "image/png" | "image/webp";
   targetBytes: number | null;
   quality: number;
+  jpegBackground: string;
 };
 type ResponseMessage = { id: string; ok: boolean; blob?: Blob; width?: number; height?: number; error?: string };
 
 self.onmessage = async (event: MessageEvent<RequestMessage>) => {
-  const { id, file, outputType, targetBytes, quality } = event.data;
+  const { id, file, outputType, targetBytes, quality, jpegBackground } = event.data;
   let bitmap: ImageBitmap | undefined;
   try {
     bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
@@ -20,7 +21,7 @@ self.onmessage = async (event: MessageEvent<RequestMessage>) => {
     if (!context) throw new Error("Your browser could not initialize the image processor.");
 
     if (outputType === "image/jpeg") {
-      context.fillStyle = "#ffffff";
+      context.fillStyle = jpegBackground;
       context.fillRect(0, 0, canvas.width, canvas.height);
     }
     context.drawImage(bitmap, 0, 0);
