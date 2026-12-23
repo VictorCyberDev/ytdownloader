@@ -5,7 +5,8 @@ const tinyPng = Buffer.from(
   "base64",
 );
 
-test("prepares a real image and offers individual and ZIP downloads", async ({ page }) => {
+test("prepares a real image and offers individual and ZIP downloads", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium");
   await page.goto("/");
   await page.locator('input[type="file"]').setInputFiles({
     name: "tiny.png",
@@ -28,7 +29,7 @@ test("prepares a real image and offers individual and ZIP downloads", async ({ p
   expect(zip.suggestedFilename()).toBe("mizelo-prepared-images.zip");
 });
 
-test("does not send image contents to a network endpoint", async ({ page }) => {
+test("does not send image contents to a network endpoint", async ({ page }, testInfo) => {
   const nonReadRequests: string[] = [];
   const filenameRequests: string[] = [];
   page.on("request", (request) => {
@@ -40,6 +41,7 @@ test("does not send image contents to a network endpoint", async ({ page }) => {
     if (body?.includes(Buffer.from("tiny.png"))) filenameRequests.push("request body contains filename");
   });
 
+  test.skip(testInfo.project.name !== "chromium");
   await page.goto("/");
   await page.locator('input[type="file"]').setInputFiles({
     name: "tiny.png",
@@ -53,7 +55,8 @@ test("does not send image contents to a network endpoint", async ({ page }) => {
   expect(filenameRequests).toEqual([]);
 });
 
-test("keeps the workspace within a mobile viewport", async ({ page }) => {
+test("keeps the workspace within a mobile viewport", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "mobile-chromium");
   await page.goto("/");
   const dimensions = await page.evaluate(() => ({
     viewport: document.documentElement.clientWidth,
