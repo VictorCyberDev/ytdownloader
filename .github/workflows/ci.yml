@@ -3,7 +3,7 @@ name: CI
 on:
   push:
     branches: [main, "feat/**"]
-    paths: ["app/**", "workers/**", "package.json", "package-lock.json", "next.config.ts", "tsconfig.json", ".github/workflows/ci.yml"]
+    paths: ["app/**", "workers/**", "package.json", "package-lock.json", "next.config.ts", "tsconfig.json", "playwright.config.ts", "tests/**", ".github/workflows/ci.yml"]
   pull_request:
     branches: [main]
     paths: ["app/**", "workers/**", "package.json", "package-lock.json", "next.config.ts", "tsconfig.json", ".github/workflows/ci.yml"]
