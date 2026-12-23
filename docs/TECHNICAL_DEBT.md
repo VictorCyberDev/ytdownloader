@@ -4,8 +4,8 @@ Status: IN PROGRESS. Items below are based on static source review and current a
 
 | Priority | Item | Status | Risk / next action |
 |---|---|---|---|
-| P0 | Preview object URL lifecycle | CONFIRMED ISSUE | Mount cleanup closes over initial empty jobs; implement tracked URL ownership and revoke on remove, clear and unmount |
-| P0 | Explicit transparency-to-JPEG behavior | CONFIRMED ISSUE | White fill is hardcoded; expose explicit background choice or require confirmation |
+| P0 | Preview object URL lifecycle | IMPLEMENTED — TEST PENDING | Tracked URL ref; revoke on remove, clear and unmount. Added browser test for removal; CI pending |
+| P0 | Explicit transparency-to-JPEG behavior | IMPLEMENTED — TEST PENDING | User-selectable color input passed to Worker; added pixel-level browser test; CI pending |
 | P0 | Privacy verification | NOT VERIFIED | Inspect all outbound request channels and payloads in a production build; document third-party traffic |
 | P1 | Large-image memory behavior | NOT TESTED | Measure realistic memory/time on low-memory mobile; validate compressed-size and decoded-pixel limits |
 | P1 | ZIP peak memory | NOT TESTED | Measure archive generation with representative batches; cap based on device evidence |
