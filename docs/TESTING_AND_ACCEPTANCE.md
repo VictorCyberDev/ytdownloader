@@ -1,6 +1,6 @@
 # Testing and acceptance
 
-Status: IN PROGRESS. Playwright E2E suite and CI integration added; first run pending.
+Status: IN PROGRESS. Playwright E2E suite is running against the production static export. The first browser run exposed an invalid 1×1 PNG fixture (Chromium could not decode it); the fixture has been replaced with a generated CRC-checked 2×2 RGBA PNG. Rerun pending.
 
 ## Required local commands
 - `npm install`
@@ -24,7 +24,7 @@ Status: IN PROGRESS. Playwright E2E suite and CI integration added; first run pe
 - [ ] Enforce queue limit without leaking object URLs.
 - [ ] Enforce per-file byte limit.
 - [ ] Reject mismatched file signatures.
-- [ ] Process a single JPEG to a real output.
+- [ ] Process a generated valid PNG fixture to a real JPEG output.\n- [ ] Process a single JPEG to a real output.
 - [ ] Process PNG and WebP to supported output formats.
 - [ ] Measure exact output bytes.
 - [ ] Never label an over-limit file as passed.
