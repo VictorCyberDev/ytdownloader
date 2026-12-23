@@ -14,10 +14,10 @@ Last updated: 2026-12-23
 - No verified institution preset library.
 - No DPI/PPI metadata writing or verification.
 - No before/after visual comparison.
-- No per-file retry, processing cancellation or detailed progress.
-- No worker crash recovery.
+- No processing cancellation or detailed progress.
 - No image-size/quality guarantee for every input; impossible targets must fail.
-- No privacy network-interception evidence yet.
+- Playwright browser E2E tests have been added; the latest workflow run is pending.
+- No privacy network-interception evidence from a completed browser test yet.
 - No analytics, account system, payments or cloud storage.
 
 ## Compliance warning
