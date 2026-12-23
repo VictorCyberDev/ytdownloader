@@ -66,3 +66,9 @@ Status: TESTED — PARTIAL. At commit `0e13afe`, CI passed the dependency audit,
 - [ ] Full responsive layout review at 320, 375, 768, 1024 and 1440 CSS px.
 
 No item may be marked TESTED or VERIFIED until evidence is attached to the relevant PR or recorded here.
+
+
+## Phase 2 remediation test update — 2026-12-23
+- Preview URL cleanup implementation is committed; focused removal test added. CI run 51236011646 passed dependency audit, typecheck and production build. Browser tests are pending final rerun.
+- JPEG background color selector and Worker wiring are committed. The first pixel-output test failed because the Playwright test changed a controlled color input without React's native value setter; this was a test-driver issue, not yet proof of a product defect. The test now uses the native setter and asserts the controlled value before processing. Rerun 51236186139 is queued.
+- Do not mark either remediation VERIFIED until the corrected browser run passes and artifacts are inspected.
