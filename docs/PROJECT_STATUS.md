@@ -47,7 +47,7 @@ A standalone generic MIZELO launch is not recommended on current evidence. Keep 
 - Worker code now has a target-quality sweep, a 40-megapixel/12,000-pixel guard, worker crash recovery, retryable processing errors and a 100 MB ZIP cap.
 - Dependency audit identified `fflate@0.8.2` affected by GHSA-px8p-9vwx-vf98 (malformed ZIP64 `unzipSync` loop). Upgraded to `fflate@0.8.4`; strict moderate-level audit subsequently reported zero vulnerabilities.
 - First Playwright run failed because the test PNG fixture was invalid for Chromium. Replaced it with a generated CRC-checked PNG.
-- CI passed at `9f938c6fc2ad065e2622329315d1e477eeab219b`: dependency audit, typecheck, production build and 3 browser E2E tests. The current branch adds stricter ZIP-content and duplicate-filename assertions; that rerun is pending.
+- CI passed at `0e13afef122ddc0efb14356a759cb0036b49e7ce`: dependency audit (zero vulnerabilities), typecheck, production build and 3 active browser E2E tests. ZIP contents and duplicate-filename entries were verified.
 
 ## Key findings
 1. Exact target-size image preparation has clear user demand, especially for application forms.
