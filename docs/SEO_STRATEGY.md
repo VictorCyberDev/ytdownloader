@@ -1,0 +1,47 @@
+# SEO strategy
+
+Status: initial framework. Keyword clusters are directional and must be expanded with country-specific SERP research.
+
+## Strategic principle
+Create a page only when it serves a distinct search intent and has a working tool or unique explanatory value. Do not mass-generate near-identical pages for every size variant.
+
+## Initial routes to validate
+- /
+- /image-compressor/
+- /compress-image-to-20kb/
+- /compress-image-to-50kb/
+- /compress-image-to-100kb/
+- /compress-image-to-200kb/
+- /resize-image/
+- /image-format-converter/
+- /batch-image-compressor/
+
+## Page acceptance
+- Unique title and meta description.
+- One clear H1.
+- Relevant working tool.
+- Unique copy and instructions.
+- Clear supported formats and limitations.
+- Internal links.
+- Canonical URL.
+- Structured data only where it accurately describes the page.
+- Accessible and mobile-friendly.
+- No fake testimonials, ratings or claims of institutional acceptance.
+
+## Technical SEO
+- Static HTML generated for each route.
+- Sitemap and robots.txt.
+- Canonicals and Open Graph.
+- Semantic headings and descriptive links.
+- 404 page.
+- Search Console ownership and sitemap submission after domain selection.
+- Lighthouse and Core Web Vitals measurements from a real deployment.
+
+## Country strategy
+India appears to be a promising initial demand market for size-specific queries based on third-party estimates. Validate Nigeria, UK, US, Canada, Indonesia and Brazil separately before translating or localizing content.
+
+## Risk controls
+- Avoid doorway pages.
+- Do not create a country page with no meaningful country-specific content.
+- Official photo requirement pages need primary-source citations and revalidation dates.
+- Do not claim rankings or traffic forecasts without first-party evidence.
