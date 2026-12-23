@@ -42,7 +42,7 @@ References:
 - Target-size search is a finite candidate sweep, not a mathematically exhaustive optimum.
 - No progress reporting or cancellation inside the worker.
 - No before/after image comparison yet.
-- Worker error-event recovery needs implementation.
+- Worker error-event recovery now restarts the Worker and marks the failed job retryable.
 - Browser encoder support varies; unsupported encodings must fail honestly.
 - Canvas re-encoding may remove metadata and normalizes resolution metadata; no DPI/PPI compliance is supported.
 - Maximum 30 files and 30 MB per input are product guardrails, not tested device-safe limits.
