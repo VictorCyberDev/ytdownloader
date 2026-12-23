@@ -1,6 +1,6 @@
 # Testing and acceptance
 
-Status: IN PROGRESS. Playwright E2E suite is running against the production static export. The first browser run exposed an invalid 1×1 PNG fixture (Chromium could not decode it); the fixture has been replaced with a generated CRC-checked 2×2 RGBA PNG. Rerun pending.
+Status: TESTED — PARTIAL. At commit `9f938c6`, CI passed 3 active Playwright tests against the production static export. These cover a real PNG-to-JPEG conversion, individual/ZIP download events, tested network-request checks, and mobile no-horizontal-overflow. A stronger follow-up test now inspects ZIP contents and duplicate filenames; that run is pending.
 
 ## Required local commands
 - `npm install`
@@ -33,7 +33,7 @@ Status: IN PROGRESS. Playwright E2E suite is running against the production stat
 - [ ] Batch processing continues after an individual failure.
 - [ ] Remove file and clear queue.
 - [ ] Download individual output.
-- [ ] ZIP contains every completed output and no failed inputs.
+- [ ] ZIP contains every completed output and no failed inputs.\n- [ ] ZIP archive contains valid output bytes and unique entries for duplicate input filenames.
 - [ ] Duplicate input names create unique ZIP entry names.
 - [ ] ZIP size guard prevents unsafe in-browser memory use.
 - [ ] Worker crash is surfaced and file can be retried.
