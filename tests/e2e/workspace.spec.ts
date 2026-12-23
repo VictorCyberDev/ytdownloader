@@ -30,7 +30,7 @@ function makeTinyPng() {
   header[9] = 6;
   const pixels = Buffer.from([
     0, 255, 0, 0, 255, 0, 255, 0, 255,
-    0, 0, 0, 255, 255, 255, 255, 255,
+    0, 0, 0, 255, 255, 255, 255, 255, 255,
   ]);
   return Buffer.concat([
     signature,
