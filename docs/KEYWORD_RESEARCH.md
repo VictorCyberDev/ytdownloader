@@ -47,3 +47,7 @@ These numbers are not directly comparable across report methodologies. The US ke
 
 ## Limitations
 This is not a complete keyword database. Current results are third-party estimates and only partially cross-checked. No keyword difficulty score is universally comparable. Do not claim rankings or traffic forecasts from this research alone.
+
+
+## Commercial interpretation update — 2026-12-23
+The India and US estimates show demand, not an open opportunity. Direct competitors already target exact-KB phrases with dedicated landing pages and browser-local tools. Search demand must be assessed alongside SERP overlap, incumbent page quality, domain authority, and the product's distribution advantage. No broad SEO rollout is approved while the standalone positioning remains blocked.
