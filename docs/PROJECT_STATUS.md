@@ -1,6 +1,6 @@
 # Project status — MIZELO
 
-Last updated: 2026-12-23 (Phase 2 research and audit started)
+Last updated: 2026-12-23 (engineering CI verified; competitor UI audit and Providia funnel audit added)
 
 ## Verified repository state
 - Repository: `VictorCyberDev/ytdownloader` (public).
@@ -18,7 +18,7 @@ Last updated: 2026-12-23 (Phase 2 research and audit started)
 | Repository inspection | VERIFIED | Repository, default branch, commits, branches, workflows and PRs inspected |
 | Repository bootstrap | IMPLEMENTED | README initial commit on main |
 | Feature branch | VERIFIED | `feat/mizelo-foundation` exists |
-| Competitor research | IN PROGRESS | Expanded across applicant-side, provider-side, browser extension and professional image operations; hands-on UX/pricing/review audits remain |
+| Competitor research | PARTIALLY VERIFIED | Public rendered product/UI audit completed for Appliory, UploadFixer, OlivEZ and Scholar2Go; account flows, real file benchmarks, pricing, mobile and network tests remain |
 | Search research | IN PROGRESS | Initial India and US keyword estimates; other markets and SERP overlap remain |
 | User problem research | IN PROGRESS | Qualitative public discussions found; structured review sample and interviews remain |
 | Brand research | IN PROGRESS | MIZELO has similar-name concerns; official trademark and domain clearance not completed |
@@ -26,13 +26,13 @@ Last updated: 2026-12-23 (Phase 2 research and audit started)
 | Requirements intelligence | IN PROGRESS | US, UK and Canada passport sources reviewed; no production presets published |
 | Architecture | IMPLEMENTED | Next.js static export, browser Worker, canvas processing and fflate ZIP scaffolded |
 | Application implementation | IMPLEMENTED | Responsive workspace, JPEG/PNG/WebP input/output, target-size compression, batch queue, retry and downloads committed |
-| Typecheck and production build | TESTED | CI passed TypeScript check and static production build |
-| Browser E2E | IN PROGRESS | Added tests for selected JPEG background behavior and preview URL cleanup; CI runs for latest commits are pending. Previous baseline: 3 active tests passed, 3 project-filtered skips |
+| Typecheck and production build | VERIFIED (CI RUN) | GitHub Actions run 51236186139 passed TypeScript check and production build |
+| Browser E2E | VERIFIED (CI RUN) | GitHub Actions run 51236186139 completed successfully; browser end-to-end test step passed. Verify exact test count/artifacts before claiming wider browser coverage |
 | ZIP content/duplicate-name E2E | TESTED | Playwright verified both files are present as unique ZIP entries with non-empty bytes |
 | Privacy verification | IN PROGRESS | Existing test coverage is limited; master directive requires full request-body/query/beacon/third-party channel inspection and production network audit |
 | Deployment | NOT STARTED | No hosting project, production domain or DNS configured; no deployment authorized |
 
-## Phase 2 deliverables committed\n- `docs/MASTER_CONTINUATION_DIRECTIVE.md` — full owner-supplied continuation directive preserved in the repository.\n- `docs/STRATEGIC_GO_NO_GO.md` — five-strategy comparison and conditional decision.\n- `docs/DISTRIBUTION_WEDGE_RESEARCH.md` — Providia and partner distribution hypotheses.\n- `docs/COMPETITIVE_GAP_ANALYSIS.md` — applicant, provider, extension and professional image competitors.\n- `docs/VALIDATION_AND_INTERVIEW_PLAN.md` — 10 applicant and 5 organization interview plan.\n- `docs/CODE_AUDIT.md` and `docs/TECHNICAL_DEBT.md` — static code audit and priority defects.\n- `docs/PRODUCT_HYPOTHESIS_AND_PILOT.md` — opportunity-specific product hypothesis, concierge pilot and integration boundary.\n\n## Engineering changes started\n- Preview object URLs are now tracked in a ref and revoked on removal, queue clear and component unmount.\n- JPEG conversion now has a user-selectable background color instead of silently forcing white.\n- Added Playwright tests for object URL revocation on removal and transparent PNG → JPEG background color. The first CI run confirmed dependency audit, TypeScript and production build pass, but the JPEG background test failed due to test input simulation. A test-only correction is committed; rerun is queued. Do not mark the behavior verified yet. Run 51236011646 passed dependency audit, TypeScript check and production build but its new JPEG-background pixel test failed because the test did not update React's controlled color input. The test now uses the native input setter and asserts the selected value; rerun 51236186139 is queued.\n\n## Strategic reassessment
+## Phase 2 deliverables committed\n- `docs/MASTER_CONTINUATION_DIRECTIVE.md` — full owner-supplied continuation directive preserved in the repository.\n- `docs/STRATEGIC_GO_NO_GO.md` — five-strategy comparison and conditional decision.\n- `docs/DISTRIBUTION_WEDGE_RESEARCH.md` — Providia and partner distribution hypotheses.\n- `docs/COMPETITIVE_GAP_ANALYSIS.md` — applicant, provider, extension and professional image competitors.\n- `docs/VALIDATION_AND_INTERVIEW_PLAN.md` — 10 applicant and 5 organization interview plan.\n- `docs/CODE_AUDIT.md` and `docs/TECHNICAL_DEBT.md` — static code audit and priority defects.\n- `docs/PRODUCT_HYPOTHESIS_AND_PILOT.md` — opportunity-specific product hypothesis, concierge pilot and integration boundary.\n\n## Engineering changes started\n- Preview object URLs are now tracked in a ref and revoked on removal, queue clear and component unmount.\n- JPEG conversion now has a user-selectable background color instead of silently forcing white.\n- Added Playwright tests for object URL revocation on removal and transparent PNG → JPEG background color. The first CI run confirmed dependency audit, TypeScript and production build pass, but the JPEG background test failed due to test input simulation. A test-only correction is committed; rerun is queued. Do not mark the behavior verified yet. Run 51236011646 passed dependency audit, TypeScript check and production build but its new JPEG-background pixel test failed because the test did not update React's controlled color input. The test now uses the native input setter and asserts the selected value; rerun 51236186139 passed.\n\n## Strategic reassessment
 The generic image-preparation space is crowded:
 - ImgSmaller, PixChop, Palz Tools, FormMate, FormPhotoFit, PhotoKB, Prepnity, Q3 Labs and others already offer exact KB, batch, browser-local processing and application presets.
 - Application-level checking is also served by Appliory, UploadFixer, Olivez and GainUtility.
