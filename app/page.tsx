@@ -114,7 +114,7 @@ export default function Home() {
   });
 
   const processAll = async () => {
-    const queue = jobs.filter((job) => job.status === "ready" || job.status === "error" && !job.output);
+    const queue = jobs.filter((job) => job.status === "ready");
     if (!queue.length || busy) return;
     const parsed = targetKb.trim() === "" ? null : Number(targetKb);
     if (parsed !== null && (!Number.isFinite(parsed) || parsed <= 0 || parsed > 102400)) {
@@ -132,7 +132,6 @@ export default function Home() {
         const outputBytes = result.blob.size;
         const targetBytes = parsed === null ? null : Math.floor(parsed * 1024);
         const outputName = `${job.file.name.replace(/\.[^.]+$/, "")}-mizelo.${extension(format)}`;
-        const previewUrl = URL.createObjectURL(result.blob);
         setJobs((current) => current.map((item) => item.id === job.id ? {
           ...item, status: "done", output: result.blob, outputName, outputBytes,
           outputWidth: result.width, outputHeight: result.height,
@@ -140,7 +139,6 @@ export default function Home() {
           previewUrl: item.previewUrl,
           error: targetBytes !== null && outputBytes > targetBytes ? "Target not reached. The best available output is shown; it still exceeds your limit." : undefined,
         } : item));
-        void previewUrl;
       } catch (error) {
         setJobs((current) => current.map((item) => item.id === job.id ? { ...item, status: "error", error: error instanceof Error ? error.message : "Unknown processing error." } : item));
       }
@@ -249,7 +247,7 @@ export default function Home() {
             <div className="quality-heading"><label className="field-label" htmlFor="quality">Quality preference</label><strong>{quality}%</strong></div>
             <input className="quality-slider" id="quality" type="range" min="20" max="95" value={quality} onChange={(event) => setQuality(Number(event.target.value))} disabled={format === "image/png"} />
             <p className="field-help">{format === "image/png" ? "PNG output uses lossless browser encoding. Quality control is not applicable." : "Higher quality usually creates a larger file. The size limit takes priority when set."}</p>
-            <button className="button button-primary process-button" onClick={processAll} disabled={busy || !jobs.some((job) => job.status === "ready" || job.status === "error" && !job.output)}>{busy ? <><span className="spinner" /> Preparing images…</> : <>Prepare images <span>→</span></>}</button>
+            <button className="button button-primary process-button" onClick={processAll} disabled={busy || !jobs.some((job) => job.status === "ready")}>{busy ? <><span className="spinner" /> Preparing images…</> : <>Prepare images <span>→</span></>}</button>
             <div className="settings-footnote"><span className="shield-icon">⌑</span><span>Image processing runs in your browser. Your image files are not uploaded to a processing server.</span></div>
           </aside>
         </div>
