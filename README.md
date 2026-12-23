@@ -1,23 +1,61 @@
-# MIZELO
+# MIZELO (working name)
 
-MIZELO is the working product name for an image requirements, preparation, validation, and optimization platform.
+A browser-first image preparation platform focused on measurable file requirements.
 
-**Brand status:** provisional; independent naming and trademark research is required before launch.
+**Working promise:** Make your image fit the requirement.
 
-## Product promise
+**Brand status:** MIZELO is provisional. Public-web screening found similar existing brands (Mzelo and Mozello). Do not treat the name as cleared or publish it as final until trademark and domain checks are completed.
 
-Get every image ready for its requirements.
+## Current product slice
+- JPEG, PNG and WebP input.
+- File picker and drag-and-drop.
+- Maximum file-size targeting in KB (1 KB = 1024 bytes).
+- JPEG, PNG and WebP output where browser encoders support it.
+- Browser Worker image processing.
+- Actual output byte measurement.
+- Batch queue with per-file status and retry after processing errors.
+- Individual downloads and ZIP export.
+- 30-file queue, 30 MB per-input cap, 40 MP/12,000 px decoded image guard, 100 MB ZIP cap.
 
-## Development status
+This is an early implementation slice, not a release-ready product. Resizing, cropping, visual before/after comparison, institution presets, full browser compatibility, privacy verification and SEO landing pages remain outstanding.
 
-The repository was initialized on 2026-12-23 after verifying that it contained no commits, branches, or application files. Product implementation and verification have not yet begun.
+## Development
 
-All product requirements, architecture decisions, research findings, implementation evidence, and release status will be maintained in `docs/`.
+Requirements: Node.js 22 and npm.
 
-## Principles
+```bash
+npm install
+npm run dev
+```
 
-- Process image contents locally in the browser in the initial release.
-- Measure real output files; never simulate processing results.
-- Distinguish verified official requirements from unverified examples.
-- Do not claim compliance or privacy without tests.
-- Keep the initial product focused, accessible, mobile-friendly, and inexpensive to operate.
+Typecheck and build:
+
+```bash
+npm run typecheck
+npm run build
+```
+
+The Next.js static export is written to `out/`. Preview it with a static file server; `next start` is not used for static export.
+
+Browser tests:
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+## Architecture
+- Next.js App Router with static export.
+- React + TypeScript.
+- Browser Worker, `createImageBitmap`, `OffscreenCanvas`.
+- `fflate` for client-side ZIP creation.
+- No account, database, image storage or processing API in MVP.
+
+## Project documents
+See `docs/` for product requirements, research, architecture, privacy, testing, SEO, growth and release status.
+
+## Important limitation
+Technical checks do not guarantee acceptance by a passport, visa, government or institutional portal. Some authorities prohibit editing or re-encoding photographs. MIZELO must not claim universal photo compliance.
+
+## Status
+Repository work is on `feat/mizelo-foundation`. Production deployment and DNS changes have not been authorized or performed.
