@@ -8,7 +8,6 @@ export const metadata: Metadata = {
   },
   description:
     "Prepare images for real file-size and format requirements. Compress, compare, and export with exact output measurements.",
-  metadataBase: new URL("https://mizelo.example"),
   openGraph: {
     title: "MIZELO — Prepare images for their requirements",
     description: "Prepare. Check. Export.",
