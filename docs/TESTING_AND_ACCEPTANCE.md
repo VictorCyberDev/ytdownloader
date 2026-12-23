@@ -62,6 +62,7 @@ Status: TESTED — PARTIAL. At commit `0e13afe`, CI passed the dependency audit,
 - [x] Static export generated the home route in CI.
 - [ ] Lighthouse report captured from a real deployment.
 - [ ] Keyboard and screen-reader QA.
-- [x] Mobile Chromium viewport test has no horizontal overflow.\n- [ ] Full responsive layout review at 320, 375, 768, 1024 and 1440 CSS px.
+- [x] Mobile Chromium viewport test has no horizontal overflow.
+- [ ] Full responsive layout review at 320, 375, 768, 1024 and 1440 CSS px.
 
 No item may be marked TESTED or VERIFIED until evidence is attached to the relevant PR or recorded here.
