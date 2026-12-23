@@ -12,6 +12,9 @@ self.onmessage = async (event: MessageEvent<RequestMessage>) => {
   let bitmap: ImageBitmap | undefined;
   try {
     bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+    if (bitmap.width * bitmap.height > 40_000_000 || bitmap.width > 12_000 || bitmap.height > 12_000) {
+      throw new Error("This image is too large to process safely in the current release. Try a smaller image.");
+    }
     const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
     const context = canvas.getContext("2d", { alpha: outputType !== "image/jpeg" });
     if (!context) throw new Error("Your browser could not initialize the image processor.");
