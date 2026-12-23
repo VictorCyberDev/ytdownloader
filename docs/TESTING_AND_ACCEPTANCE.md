@@ -24,7 +24,8 @@ Status: TESTED — PARTIAL. At commit `9f938c6`, CI passed 3 active Playwright t
 - [ ] Enforce queue limit without leaking object URLs.
 - [ ] Enforce per-file byte limit.
 - [ ] Reject mismatched file signatures.
-- [ ] Process a generated valid PNG fixture to a real JPEG output.\n- [ ] Process a single JPEG to a real output.
+- [ ] Process a generated valid PNG fixture to a real JPEG output.
+- [ ] Process a single JPEG to a real output.
 - [ ] Process PNG and WebP to supported output formats.
 - [ ] Measure exact output bytes.
 - [ ] Never label an over-limit file as passed.
@@ -33,7 +34,8 @@ Status: TESTED — PARTIAL. At commit `9f938c6`, CI passed 3 active Playwright t
 - [ ] Batch processing continues after an individual failure.
 - [ ] Remove file and clear queue.
 - [ ] Download individual output.
-- [ ] ZIP contains every completed output and no failed inputs.\n- [ ] ZIP archive contains valid output bytes and unique entries for duplicate input filenames.
+- [ ] ZIP contains every completed output and no failed inputs.
+- [ ] ZIP archive contains valid output bytes and unique entries for duplicate input filenames.
 - [ ] Duplicate input names create unique ZIP entry names.
 - [ ] ZIP size guard prevents unsafe in-browser memory use.
 - [ ] Worker crash is surfaced and file can be retried.
