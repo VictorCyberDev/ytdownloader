@@ -67,7 +67,7 @@ export default function Home() {
   const completed = useMemo(() => jobs.filter((job) => job.status === "done" && job.output), [jobs]);
   const totalOriginal = completed.reduce((sum, job) => sum + job.file.size, 0);
   const totalOutput = completed.reduce((sum, job) => sum + (job.outputBytes ?? 0), 0);
-  const reduction = totalOriginal > 0 ? Math.max(0, (1 - totalOutput / totalOriginal) * 100) : 0;
+  const reduction = totalOriginal > 0 ? (1 - totalOutput / totalOriginal) * 100 : 0;
 
   const addFiles = useCallback(async (incoming: FileList | File[]) => {
     const incomingList = Array.from(incoming);
@@ -230,7 +230,7 @@ export default function Home() {
           <div className="art-card art-back"><span className="art-label">ORIGINAL</span><div className="art-photo photo-back"><span /></div><div className="art-file"><span>JPG</span><b>4.8 MB</b></div></div>
           <div className="art-card art-front"><span className="art-label">READY TO EXPORT</span><div className="art-photo photo-front"><span /></div><div className="art-file"><span className="file-green">JPG</span><b>96 KB</b><em>✓</em></div></div>
           <div className="art-float"><span className="float-check">✓</span><span><b>Under 100 KB</b><small>Requirement met</small></span></div>
-          <div className="art-caption">A clearer path from image to upload.</div>
+          <div className="art-caption">Illustrative workflow preview.</div>
         </div>
       </section>
 
@@ -257,7 +257,7 @@ export default function Home() {
               </div>)}
             </div>}
             {notice && <div className="notice" role="status">{notice}</div>}
-            {completed.length > 0 && <div className="result-summary"><div><span>COMPLETED FILES</span><strong>{completed.length} / {jobs.length}</strong></div><div><span>COMBINED SIZE</span><strong>{formatBytes(totalOutput)}</strong></div><div><span>SIZE REDUCTION</span><strong>{reduction.toFixed(1)}%</strong></div><button className="button button-secondary" onClick={downloadZip} disabled={zipBusy}>{zipBusy ? "Creating ZIP…" : "Download all (.zip) ↓"}</button></div>}
+            {completed.length > 0 && <div className="result-summary"><div><span>COMPLETED FILES</span><strong>{completed.length} / {jobs.length}</strong></div><div><span>COMBINED SIZE</span><strong>{formatBytes(totalOutput)}</strong></div><div><span>{reduction >= 0 ? "SIZE REDUCTION" : "SIZE INCREASE"}</span><strong>{Math.abs(reduction).toFixed(1)}%</strong></div><button className="button button-secondary" onClick={downloadZip} disabled={zipBusy}>{zipBusy ? "Creating ZIP…" : "Download all (.zip) ↓"}</button></div>}
           </div>
           <aside className="settings-panel">
             <div className="settings-heading"><span className="step-number">02</span><strong>Set your requirements</strong></div>
