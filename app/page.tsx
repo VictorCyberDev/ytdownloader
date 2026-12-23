@@ -125,6 +125,7 @@ export default function Home() {
     }
     setBusy(true);
     setNotice("");
+    const usedNames = new Set(jobs.map((job) => job.outputName).filter((name): name is string => Boolean(name)));
     for (const job of queue) {
       setJobs((current) => current.map((item) => item.id === job.id ? { ...item, status: "processing", error: undefined } : item));
       try {
@@ -133,7 +134,11 @@ export default function Home() {
         if (result.blob.type !== format) throw new Error("Your browser could not encode the selected output format. Choose another format.");
         const outputBytes = result.blob.size;
         const targetBytes = parsed === null ? null : Math.floor(parsed * 1024);
-        const outputName = `${job.file.name.replace(/\.[^.]+$/, "")}-mizelo.${extension(format)}`;
+        const baseName = `${job.file.name.replace(/\.[^.]+$/, "")}-mizelo`;
+        let outputName = `${baseName}.${extension(format)}`;
+        let suffix = 2;
+        while (usedNames.has(outputName)) outputName = `${baseName}-${suffix++}.${extension(format)}`;
+        usedNames.add(outputName);
         setJobs((current) => current.map((item) => item.id === job.id ? {
           ...item, status: "done", output: result.blob, outputName, outputBytes,
           outputWidth: result.width, outputHeight: result.height,
