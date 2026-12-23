@@ -167,7 +167,9 @@ export default function Home() {
         if (job.output && job.outputName) entries[job.outputName] = new Uint8Array(await job.output.arrayBuffer());
       }
       const zipped = zipSync(entries, { level: 6 });
-      const url = URL.createObjectURL(new Blob([zipped], { type: "application/zip" }));
+      const zipBytes = new Uint8Array(zipped.length);
+      zipBytes.set(zipped);
+      const url = URL.createObjectURL(new Blob([zipBytes.buffer as ArrayBuffer], { type: "application/zip" }));
       const anchor = document.createElement("a");
       anchor.href = url;
       anchor.download = "mizelo-prepared-images.zip";
