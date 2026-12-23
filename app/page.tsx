@@ -15,6 +15,7 @@ type Job = {
   outputHeight?: number;
   reduction?: number;
   error?: string;
+  retryable?: boolean;
   previewUrl?: string;
 };
 type WorkerResponse = {
@@ -155,9 +156,10 @@ export default function Home() {
           reduction: (1 - outputBytes / job.file.size) * 100,
           previewUrl: item.previewUrl,
           error: targetBytes !== null && outputBytes > targetBytes ? "Target not reached. The best available output is shown; it still exceeds your limit." : undefined,
+          retryable: false,
         } : item));
       } catch (error) {
-        setJobs((current) => current.map((item) => item.id === job.id ? { ...item, status: "error", error: error instanceof Error ? error.message : "Unknown processing error." } : item));
+        setJobs((current) => current.map((item) => item.id === job.id ? { ...item, status: "error", retryable: true, error: error instanceof Error ? error.message : "Unknown processing error." } : item));
       }
     }
     setBusy(false);
@@ -250,7 +252,7 @@ export default function Home() {
               {jobs.map((job) => <div className="file-row" key={job.id}>
                 <div className="file-thumb">{job.previewUrl ? <img src={job.previewUrl} alt="" /> : <span>IMG</span>}</div>
                 <div className="file-info"><strong title={job.file.name}>{job.file.name}</strong><span>{formatBytes(job.file.size)} · {formatLabel(job.file.type)}</span>{job.status === "error" && <small className="error-text">{job.error}</small>}{job.status === "done" && job.error && <small className="warning-text">{job.error}</small>}</div>
-                <div className="file-result">{job.status === "ready" && <span className="status status-ready">Ready</span>}{job.status === "processing" && <span className="status status-running">Working…</span>}{job.status === "error" && <span className="status status-error">Failed</span>}{job.status === "done" && <><span className="status status-done">Prepared</span><b>{formatBytes(job.outputBytes ?? 0)}</b><small>{job.outputWidth} × {job.outputHeight}</small><button className="download-link" onClick={() => downloadOne(job)}>Download ↓</button></>}</div>
+                <div className="file-result">{job.status === "ready" && <span className="status status-ready">Ready</span>}{job.status === "processing" && <span className="status status-running">Working…</span>}{job.status === "error" && <><span className="status status-error">Failed</span>{job.retryable && <button className="download-link" disabled={busy} onClick={() => setJobs((current) => current.map((item) => item.id === job.id ? { ...item, status: "ready", retryable: false, error: undefined } : item))}>Retry ↻</button>}</> }{job.status === "done" && <><span className="status status-done">Prepared</span><b>{formatBytes(job.outputBytes ?? 0)}</b><small>{job.outputWidth} × {job.outputHeight}</small><button className="download-link" onClick={() => downloadOne(job)}>Download ↓</button></>}</div>
                 <button className="remove-button" onClick={() => removeJob(job.id)} aria-label={`Remove ${job.file.name}`} disabled={busy}>×</button>
               </div>)}
             </div>}
