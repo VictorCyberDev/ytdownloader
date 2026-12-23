@@ -42,5 +42,5 @@ The existing E2E privacy assertion checks a limited set of request behavior and 
 - Firefox, Safari, Android Chrome and iOS Safari.
 - Exact byte count, output MIME and independent decode of every output.
 
-## Immediate code-audit priority
+## Remediation started after audit\n- Preview object URLs are now tracked in a ref and revoked on individual removal, queue clear and component unmount. Implementation commit: 2fa2867. Focused removal test added; CI pending.\n- JPEG transparency is now controlled by a visible color input, passed to the Worker as the selected flattening background. Implementation commits: a816090 and 3e3240b. A browser pixel-output test was added; CI pending.\n\n## Immediate code-audit priority
 Fix the object URL lifecycle and make JPEG transparency handling explicit before any user pilot. Add focused tests for both. Do not broaden functionality until the strategic validation gates are passed.
