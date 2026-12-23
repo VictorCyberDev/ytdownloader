@@ -68,7 +68,9 @@ export default function Home() {
   const reduction = totalOriginal > 0 ? Math.max(0, (1 - totalOutput / totalOriginal) * 100) : 0;
 
   const addFiles = useCallback(async (incoming: FileList | File[]) => {
-    const list = Array.from(incoming);
+    const incomingList = Array.from(incoming);
+    const available = Math.max(0, MAX_FILES - jobs.length);
+    const list = incomingList.slice(0, available);
     const next: Job[] = [];
     for (const file of list) {
       const id = crypto.randomUUID();
@@ -88,8 +90,8 @@ export default function Home() {
       next.push({ id, file, status: "ready", previewUrl: URL.createObjectURL(file) });
     }
     setJobs((current) => [...current, ...next].slice(0, MAX_FILES));
-    setNotice(next.length ? `${next.length} file(s) added. Up to ${MAX_FILES} files can be queued.` : "");
-  }, []);
+    setNotice(incomingList.length > available ? `Added ${next.length} file(s). The ${MAX_FILES}-file queue limit was reached; ${incomingList.length - available} file(s) were not added.` : next.length ? `${next.length} file(s) added. Up to ${MAX_FILES} files can be queued.` : "");
+  }, [jobs.length]);
 
   const onInput = (event: ChangeEvent<HTMLInputElement>) => {
     if (event.target.files) void addFiles(event.target.files);
@@ -248,7 +250,7 @@ export default function Home() {
             <input className="quality-slider" id="quality" type="range" min="20" max="95" value={quality} onChange={(event) => setQuality(Number(event.target.value))} disabled={format === "image/png"} />
             <p className="field-help">{format === "image/png" ? "PNG output uses lossless browser encoding. Quality control is not applicable." : "Higher quality usually creates a larger file. The size limit takes priority when set."}</p>
             <button className="button button-primary process-button" onClick={processAll} disabled={busy || !jobs.some((job) => job.status === "ready")}>{busy ? <><span className="spinner" /> Preparing images…</> : <>Prepare images <span>→</span></>}</button>
-            <div className="settings-footnote"><span className="shield-icon">⌑</span><span>Image processing runs in your browser. Your image files are not uploaded to a processing server.</span></div>
+            <div className="settings-footnote"><span className="shield-icon">⌑</span><span>Processing is designed to run on your device. Network-level privacy verification is still required before launch.</span></div>
           </aside>
         </div>
         <p className="privacy-caveat">Technical checks do not guarantee acceptance by a government, visa, passport or institutional portal. Some authorities prohibit editing or re-encoding original photographs.</p>
