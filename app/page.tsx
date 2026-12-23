@@ -46,6 +46,7 @@ export default function Home() {
   const [jobs, setJobs] = useState<Job[]>([]);
   const [targetKb, setTargetKb] = useState("100");
   const [format, setFormat] = useState<OutputFormat>("image/jpeg");
+  const [jpegBackground, setJpegBackground] = useState("#ffffff");
   const [quality, setQuality] = useState(82);
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -127,7 +128,7 @@ export default function Home() {
     };
     worker.addEventListener("message", onMessage);
     worker.addEventListener("error", onWorkerError, { once: true });
-    worker.postMessage({ id: job.id, file: job.file, outputType: format, targetBytes, quality: quality / 100 });
+    worker.postMessage({ id: job.id, file: job.file, outputType: format, targetBytes, quality: quality / 100, jpegBackground });
   });
 
   const processAll = async () => {
@@ -280,7 +281,7 @@ export default function Home() {
             <div className="field-divider" />
             <label className="field-label" htmlFor="format">Output format</label>
             <select id="format" className="select-input" value={format} onChange={(event) => setFormat(event.target.value as OutputFormat)}><option value="image/jpeg">JPEG — smaller photos</option><option value="image/webp">WebP — modern web</option><option value="image/png">PNG — transparency</option></select>
-            {format === "image/jpeg" && <p className="field-help">JPEG does not preserve transparency. Transparent areas will use a white background.</p>}
+            {format === "image/jpeg" && <><label className="field-label" htmlFor="jpeg-background">Background for transparent areas</label><div className="size-input-wrap"><input id="jpeg-background" type="color" value={jpegBackground} onChange={(event) => setJpegBackground(event.target.value)} aria-label="JPEG background color" /></div><p className="field-help">JPEG cannot preserve transparency. Choose the background that replaces transparent pixels.</p></>}
             <div className="field-divider" />
             <div className="quality-heading"><label className="field-label" htmlFor="quality">Quality preference</label><strong>{quality}%</strong></div>
             <input className="quality-slider" id="quality" type="range" min="20" max="95" value={quality} onChange={(event) => setQuality(Number(event.target.value))} disabled={format === "image/png"} />
