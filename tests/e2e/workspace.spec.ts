@@ -236,3 +236,19 @@ test("keeps download object URLs alive until the browser has had time to consume
   await page.clock.fastForward(60_000);
   expect(await page.evaluate(() => (window as typeof window & { __revokedDownloadUrls: string[] }).__revokedDownloadUrls)).toHaveLength(1);
 });
+
+
+test("resizes within maximum dimensions without changing aspect ratio", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium");
+  await page.goto("/");
+  await page.getByLabel("Maximum width in pixels").fill("1");
+  await page.getByLabel("Maximum height in pixels").fill("1");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "resize-check.png",
+    mimeType: "image/png",
+    buffer: tinyPng,
+  });
+  await page.getByRole("button", { name: /Prepare images/ }).click();
+  await expect(page.getByText("Prepared", { exact: true })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("1 × 1", { exact: true })).toBeVisible();
+});
