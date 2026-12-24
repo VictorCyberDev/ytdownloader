@@ -7,10 +7,11 @@ Draft for the current preparation workspace.
 2. Select an image or drag it into the upload area.
 3. Choose a maximum file size or leave the field blank to use the quality preference.
 4. Optionally set maximum width and height in pixels. The image keeps its aspect ratio and is never enlarged.
-5. Choose JPEG, PNG or WebP output.
-6. Select Prepare images.
-7. Compare the original and prepared thumbnails and review the actual output size and dimensions.
-8. Download the result or download the completed batch as a ZIP.
+5. Optionally choose a center-crop ratio (1:1, 4:3, 3:2 or 16:9). Cropping removes edges; inspect the prepared preview carefully.
+6. Choose JPEG, PNG or WebP output.
+7. Select Prepare images.
+8. Compare the original and prepared thumbnails and review the actual output size and dimensions.
+9. Download the result or download the completed batch as a ZIP.
 
 ## File size
 - KB uses 1,024 bytes in the current application.
