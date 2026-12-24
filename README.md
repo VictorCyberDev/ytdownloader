@@ -54,7 +54,7 @@ npm run test:e2e
 - No account, database, image storage or processing API in MVP.
 
 ## Project documents
-See `docs/` for product requirements, research, architecture, privacy, testing, SEO, growth and release status.
+See `docs/` for product requirements, research, architecture, privacy, testing, SEO, growth and release status. Controlled tester instructions: `docs/TESTER_GUIDE.md`.
 
 ## Important limitation
 Technical checks do not guarantee acceptance by a passport, visa, government or institutional portal. Some authorities prohibit editing or re-encoding photographs. MIZELO must not claim universal photo compliance.
