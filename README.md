@@ -19,7 +19,7 @@ A browser-first image preparation platform focused on measurable file requiremen
 - Individual downloads and ZIP export.
 - 30-file queue, 30 MB per-input cap, 40 MP/12,000 px decoded image guard, 100 MB ZIP cap.
 
-This is an early implementation slice, not a release-ready product. Cropping, institution presets, full browser compatibility, privacy verification and SEO landing pages remain outstanding. Resizing and local before/after previews are implemented on the feature branch and require CI acceptance.
+This is an early implementation slice, not a release-ready product. Institution presets, full browser compatibility, privacy verification and SEO landing pages remain outstanding. Resizing, center-crop ratios and local before/after previews are implemented on the feature branch and require CI acceptance.
 
 ## Development
 
