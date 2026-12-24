@@ -17,6 +17,7 @@ type Job = {
   error?: string;
   retryable?: boolean;
   previewUrl?: string;
+  outputPreviewUrl?: string;
 };
 type WorkerResponse = {
   id: string;
@@ -157,6 +158,8 @@ export default function Home() {
         if (!result.ok || !result.blob) throw new Error(result.error || "Processing failed.");
         if (result.blob.type !== format) throw new Error("Your browser could not encode the selected output format. Choose another format.");
         const outputBytes = result.blob.size;
+        const outputPreviewUrl = URL.createObjectURL(result.blob);
+        previewUrlsRef.current.add(outputPreviewUrl);
         const targetBytes = parsed === null ? null : Math.floor(parsed * 1024);
         const baseName = `${job.file.name.replace(/\.[^.]+$/, "")}-mizelo`;
         let outputName = `${baseName}.${extension(format)}`;
@@ -167,7 +170,7 @@ export default function Home() {
           ...item, status: "done", output: result.blob, outputName, outputBytes,
           outputWidth: result.width, outputHeight: result.height,
           reduction: (1 - outputBytes / job.file.size) * 100,
-          previewUrl: item.previewUrl,
+          previewUrl: item.previewUrl, outputPreviewUrl,
           error: targetBytes !== null && outputBytes > targetBytes ? "Target not reached. The best available output is shown; it still exceeds your limit." : undefined,
           retryable: false,
         } : item));
@@ -230,6 +233,10 @@ export default function Home() {
       URL.revokeObjectURL(job.previewUrl);
       previewUrlsRef.current.delete(job.previewUrl);
     }
+    if (job?.outputPreviewUrl) {
+      URL.revokeObjectURL(job.outputPreviewUrl);
+      previewUrlsRef.current.delete(job.outputPreviewUrl);
+    }
     return current.filter((item) => item.id !== id);
   });
   const clearAll = () => {
@@ -237,6 +244,10 @@ export default function Home() {
       if (job.previewUrl) {
         URL.revokeObjectURL(job.previewUrl);
         previewUrlsRef.current.delete(job.previewUrl);
+      }
+      if (job.outputPreviewUrl) {
+        URL.revokeObjectURL(job.outputPreviewUrl);
+        previewUrlsRef.current.delete(job.outputPreviewUrl);
       }
     });
     setJobs([]);
@@ -278,7 +289,7 @@ export default function Home() {
             {jobs.length > 0 && <div className="queue">
               <div className="queue-heading"><strong>{jobs.length} {jobs.length === 1 ? "image" : "images"} in your workspace</strong><button className="text-button" onClick={clearAll} disabled={busy}>Clear all</button></div>
               {jobs.map((job) => <div className="file-row" key={job.id}>
-                <div className="file-thumb">{job.previewUrl ? <img src={job.previewUrl} alt="" /> : <span>IMG</span>}</div>
+                <div className="file-thumb" title="Original">{job.previewUrl ? <img src={job.previewUrl} alt="" /> : <span>IMG</span>}</div>{job.outputPreviewUrl && <div className="file-thumb output-thumb" title="Prepared preview"><img src={job.outputPreviewUrl} alt="" /></div>}
                 <div className="file-info"><strong title={job.file.name}>{job.file.name}</strong><span>{formatBytes(job.file.size)} · {formatLabel(job.file.type)}</span>{job.status === "error" && <small className="error-text">{job.error}</small>}{job.status === "done" && job.error && <small className="warning-text">{job.error}</small>}</div>
                 <div className="file-result">{job.status === "ready" && <span className="status status-ready">Ready</span>}{job.status === "processing" && <span className="status status-running">Working…</span>}{job.status === "error" && <><span className="status status-error">Failed</span>{job.retryable && <button className="download-link" disabled={busy} onClick={() => setJobs((current) => current.map((item) => item.id === job.id ? { ...item, status: "ready", retryable: false, error: undefined } : item))}>Retry ↻</button>}</> }{job.status === "done" && <><span className="status status-done">Prepared</span><b>{formatBytes(job.outputBytes ?? 0)}</b><small>{job.outputWidth} × {job.outputHeight}</small><button className="download-link" onClick={() => downloadOne(job)}>Download ↓</button></>}</div>
                 <button className="remove-button" onClick={() => removeJob(job.id)} aria-label={`Remove ${job.file.name}`} disabled={busy}>×</button>
