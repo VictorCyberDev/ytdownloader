@@ -7,7 +7,7 @@ const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://mizelo-preview.onre
 const paths = [
   "/", "/image-compressor/", "/compress-image-to-20kb/", "/compress-image-to-50kb/",
   "/compress-image-to-100kb/", "/compress-image-to-200kb/", "/resize-image/",
-  "/image-format-converter/", "/batch-image-compressor/",
+  "/image-format-converter/", "/batch-image-compressor/", "/requirements/",
 ];
 
 export default function sitemap(): MetadataRoute.Sitemap {
