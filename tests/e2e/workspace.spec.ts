@@ -278,3 +278,18 @@ test("releases original and prepared preview URLs when the queue is cleared", as
   const revoked = await page.evaluate(() => (window as typeof window & { __revokedUrls: string[] }).__revokedUrls);
   expect(revoked).toHaveLength(2);
 });
+
+
+test("center-crops to a selected aspect ratio before exporting", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium");
+  await page.goto("/");
+  await page.getByLabel("Crop to aspect ratio").selectOption("1.7777777778");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "crop-check.png",
+    mimeType: "image/png",
+    buffer: tinyPng,
+  });
+  await page.getByRole("button", { name: /Prepare images/ }).click();
+  await expect(page.getByText("Prepared", { exact: true })).toBeVisible({ timeout: 30_000 });
+  await expect(page.getByText("2 × 1", { exact: true })).toBeVisible();
+});
