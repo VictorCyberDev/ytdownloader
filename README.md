@@ -56,7 +56,7 @@ npm run test:e2e
 ## Search and requirements pages
 - `/image-compressor/`, `/compress-image-to-20kb/`, `/compress-image-to-50kb/`, `/compress-image-to-100kb/`, `/compress-image-to-200kb/`
 - `/resize-image/`, `/image-format-converter/`, `/batch-image-compressor/`
-- `/requirements/` — source-linked UK, US and Canada digital passport-photo reference with explicit unedited-original warnings.
+- `/requirements/` — source-linked UK, US and Canada digital passport-photo reference plus read-only technical metadata checks. It does not certify unedited status or acceptance.
 
 ## Project documents
 See `docs/` for product requirements, research, architecture, privacy, testing, SEO, growth and release status. Controlled tester instructions: `docs/TESTER_GUIDE.md`.
