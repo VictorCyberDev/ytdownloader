@@ -50,6 +50,7 @@ export default function Home() {
   const [jpegBackground, setJpegBackground] = useState("#ffffff");
   const [maxWidth, setMaxWidth] = useState("");
   const [maxHeight, setMaxHeight] = useState("");
+  const [cropRatio, setCropRatio] = useState("original");
   const [quality, setQuality] = useState(82);
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -131,7 +132,7 @@ export default function Home() {
     };
     worker.addEventListener("message", onMessage);
     worker.addEventListener("error", onWorkerError, { once: true });
-    worker.postMessage({ id: job.id, file: job.file, outputType: format, targetBytes, quality: quality / 100, jpegBackground, maxWidth: maxWidth.trim() ? Number(maxWidth) : null, maxHeight: maxHeight.trim() ? Number(maxHeight) : null });
+    worker.postMessage({ id: job.id, file: job.file, outputType: format, targetBytes, quality: quality / 100, jpegBackground, maxWidth: maxWidth.trim() ? Number(maxWidth) : null, maxHeight: maxHeight.trim() ? Number(maxHeight) : null, cropRatio: cropRatio === "original" ? null : Number(cropRatio) });
   });
 
   const processAll = async () => {
@@ -308,6 +309,9 @@ export default function Home() {
             <label className="field-label">Maximum dimensions <span>OPTIONAL · KEEP ASPECT RATIO</span></label>
             <div className="dimension-inputs"><label className="size-input-wrap"><input aria-label="Maximum width in pixels" inputMode="numeric" type="number" min="1" max="12000" placeholder="Width" value={maxWidth} onChange={(event) => setMaxWidth(event.target.value)} /><span>px W</span></label><label className="size-input-wrap"><input aria-label="Maximum height in pixels" inputMode="numeric" type="number" min="1" max="12000" placeholder="Height" value={maxHeight} onChange={(event) => setMaxHeight(event.target.value)} /><span>px H</span></label></div>
             <p className="field-help">The image is scaled down to fit within both limits. It is never enlarged or stretched. Leave both blank to keep original dimensions.</p>
+            <label className="field-label" htmlFor="crop-ratio">Crop to aspect ratio <span>OPTIONAL · CENTER CROP</span></label>
+            <select id="crop-ratio" className="select-input" value={cropRatio} onChange={(event) => setCropRatio(event.target.value)}><option value="original">Keep original</option><option value="1">Square · 1:1</option><option value="1.3333333333">Landscape · 4:3</option><option value="1.5">Photo · 3:2</option><option value="1.7777777778">Widescreen · 16:9</option></select>
+            <p className="field-help">Center crop removes image edges to match the selected ratio. Review the preview before downloading; important content may be cropped out.</p>
             <div className="field-divider" />
             <label className="field-label" htmlFor="format">Output format</label>
             <select id="format" className="select-input" value={format} onChange={(event) => setFormat(event.target.value as OutputFormat)}><option value="image/jpeg">JPEG — smaller photos</option><option value="image/webp">WebP — modern web</option><option value="image/png">PNG — transparency</option></select>
