@@ -154,3 +154,44 @@ Do not promote status without evidence.
 - Crop occurs before bounded resizing; maximum dimensions are applied to the cropped image and the output is never enlarged.
 - Added a Playwright E2E case that checks a square fixture becomes 2 × 1 under a 16:9 center crop.
 - CI run 51637396653 is running against the current crop implementation and updated tester guide. Do not claim crop acceptance until the browser test passes.
+
+
+## Engineering continuation — 2026-12-24 (custom requirements + browser matrix)
+
+### Implemented on `feat/mizelo-foundation`
+- Added `app/components/requirements-check.tsx` and integrated it into the preparation workspace.
+- Users can enter custom maximum file size, minimum/maximum width and height, and required output format.
+- Validation evaluates the actual exported Blob byte count, MIME type and measured output dimensions for each completed image.
+- Each rule reports Passed, Needs attention or Not assessed. No institutional preset is represented as official or verified.
+- Explicitly discloses that DPI, image content, identity, background suitability and portal acceptance are not assessed.
+- Added an E2E test for a passing size/format and a failing minimum-width rule.
+- Added Firefox and WebKit Playwright projects and CI browser installation. Added a real Worker-processing smoke test for both desktop engines.
+
+### Commits
+- `85e789ba02c524c23d63a9bf99fc14517b0ce319` — custom requirements validation component.
+- `6491147ddb29ca32dbf79d06201a4716e5ee534f` — integrate validator into workspace.
+- `a575906fbd191b3b045d863e443afd5392ddc1ef` — requirements validation E2E test.
+- `f9bad9d61cd6bbf996defbfc110df947c207b0a6` — Firefox/WebKit Playwright projects.
+- `560876239cd8c16f053330797f8e65032ebf0159` — install Firefox/WebKit in CI.
+- `418c5ae7aa6ec20bb6f8f5b04d4eac2581a63216` — cross-browser Worker smoke test.
+- `2101c51cf73072ef14baa735c4c5777787937bc9` — requirements scope documentation.
+- `ae13642c0fdffc19a325d90524ef6fca0086b150` — acceptance checklist update.
+
+### CI status at time of this update
+- New CI runs are executing for the feature branch. The latest test commit has not yet received a final result in this status update.
+- Prior Chromium CI run `51637486820` passed at commit `2cc5f527616f1284e0614d6a9e30834d760ccf7b`; it predates the new custom validator and Firefox/WebKit coverage.
+- Do not promote the new validator or Firefox/WebKit compatibility to VERIFIED until the latest run passes and artifacts are reviewed.
+
+### Still outstanding
+- Manual testing on physical iOS and Android devices.
+- Firefox/WebKit run result and failure remediation, if any.
+- Drag/drop, malformed/incorrect MIME, JPEG/WebP/PNG matrix, failure recovery, memory and ZIP boundary acceptance.
+- Interactive crop positioning (current crop is centered preset crop, not a draggable crop editor).
+- DPI metadata support and independently validated official requirements library.
+- Network-level privacy review of the deployed build, accessibility audit and Lighthouse/Core Web Vitals from a real preview.
+- SEO tool routes and content pages; no rankings or traffic claims.
+- Human validation interviews and product-market evidence.
+- Hosted preview and release approval.
+
+### Release state
+The branch and PR remain unmerged. No deployment, domain/DNS changes, production release or paid infrastructure was performed. The project is not yet a production-ready public product.
