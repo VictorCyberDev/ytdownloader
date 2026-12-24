@@ -6,15 +6,17 @@ Draft for the current preparation workspace.
 1. Open the workspace.
 2. Select an image or drag it into the upload area.
 3. Choose a maximum file size or leave the field blank to use the quality preference.
-4. Choose JPEG, PNG or WebP output.
-5. Select Prepare images.
-6. Review the actual output size and dimensions.
-7. Download the result or download the completed batch as a ZIP.
+4. Optionally set maximum width and height in pixels. The image keeps its aspect ratio and is never enlarged.
+5. Choose JPEG, PNG or WebP output.
+6. Select Prepare images.
+7. Compare the original and prepared thumbnails and review the actual output size and dimensions.
+8. Download the result or download the completed batch as a ZIP.
 
 ## File size
 - KB uses 1,024 bytes in the current application.
 - A maximum size is a ceiling, not a request to produce an exact number of bytes.
 - The tool cannot promise that every image can fit under every limit without changing dimensions or quality.
+- If dimensions are set, the image is scaled down proportionally to fit within both bounds; blank dimensions retain the original size.
 - If a target cannot be reached, the app must explain the limitation rather than claim success.
 
 ## Output formats
