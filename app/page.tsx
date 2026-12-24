@@ -2,6 +2,7 @@
 
 import { ChangeEvent, DragEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { zipSync } from "fflate";
+import { RequirementsCheck } from "./components/requirements-check";
 
 type OutputFormat = "image/jpeg" | "image/png" | "image/webp";
 type Job = {
@@ -298,6 +299,7 @@ export default function Home() {
             </div>}
             {notice && <div className="notice" role="status">{notice}</div>}
             {completed.length > 0 && <div className="result-summary"><div><span>COMPLETED FILES</span><strong>{completed.length} / {jobs.length}</strong></div><div><span>COMBINED SIZE</span><strong>{formatBytes(totalOutput)}</strong></div><div><span>{reduction >= 0 ? "SIZE REDUCTION" : "SIZE INCREASE"}</span><strong>{Math.abs(reduction).toFixed(1)}%</strong></div><button className="button button-secondary" onClick={downloadZip} disabled={zipBusy}>{zipBusy ? "Creating ZIP…" : "Download all (.zip) ↓"}</button></div>}
+          <RequirementsCheck images={completed.map((job) => ({ id: job.id, fileName: job.outputName ?? job.file.name, bytes: job.outputBytes ?? 0, width: job.outputWidth ?? 0, height: job.outputHeight ?? 0, format: job.output?.type ?? "" }))} />
           </div>
           <aside className="settings-panel">
             <div className="settings-heading"><span className="step-number">02</span><strong>Set your requirements</strong></div>
