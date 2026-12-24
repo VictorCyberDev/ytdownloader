@@ -327,3 +327,23 @@ test("runs the real image-processing worker in every supported desktop browser",
   await expect(page.locator(".output-thumb img")).toHaveCount(1);
   await expect(page.getByText("2 × 2", { exact: true })).toBeVisible();
 });
+
+
+test("search-intent landing pages render unique headings and link to the preparation workspace", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile-chromium");
+  const routes = [
+    ["/image-compressor/", "Online Image Compressor"],
+    ["/compress-image-to-20kb/", "Compress an Image to 20KB"],
+    ["/compress-image-to-50kb/", "Compress an Image to 50KB"],
+    ["/compress-image-to-100kb/", "Compress an Image to 100KB"],
+    ["/compress-image-to-200kb/", "Compress an Image to 200KB"],
+    ["/resize-image/", "Resize Images Online"],
+    ["/image-format-converter/", "Image Format Converter"],
+    ["/batch-image-compressor/", "Batch Image Compressor"],
+  ];
+  for (const [route, heading] of routes) {
+    await page.goto(route);
+    await expect(page.getByRole("heading", { level: 1, name: heading })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Open the image workspace/ })).toHaveAttribute("href", "/#workspace");
+  }
+});
