@@ -13,7 +13,7 @@ export const metadata: Metadata = {
     description: "Prepare. Check. Export.",
     type: "website",
   },
-  robots: { index: true, follow: true },
+  robots: { index: false, follow: true },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -27,9 +27,9 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
               <span>MIZELO</span>
             </a>
             <nav aria-label="Main navigation">
-              <a href="#workspace">Image tools</a>
-              <a href="#how-it-works">How it works</a>
-              <a href="#privacy">Privacy</a>
+              <a href="/#workspace">Image tools</a>
+              <a href="/#how-it-works">How it works</a>
+              <a href="/#privacy">Privacy</a>
             </nav>
             <a className="topbar-cta" href="#workspace">Prepare an image <span aria-hidden="true">↗</span></a>
           </header>
