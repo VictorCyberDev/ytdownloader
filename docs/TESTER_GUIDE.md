@@ -10,6 +10,7 @@ This is a pre-release test build. It is suitable for controlled usability and fu
 - Convert between JPEG, PNG and WebP where the browser supports the requested encoder.
 - Choose the background used when transparent pixels are converted to JPEG.
 - Set optional maximum width and height. The image scales down proportionally to fit both bounds and is never enlarged.
+- Optionally center-crop to 1:1, 4:3, 3:2 or 16:9 before resizing.
 - Inspect original and prepared thumbnails, actual output size and dimensions.
 - Download an individual result or the completed batch as a ZIP.
 - Retry a file that failed processing.
@@ -47,7 +48,7 @@ Use synthetic or non-sensitive test images only. MIZELO's technical checks do no
 
 ## Current limitations
 
-- No interactive crop tool.
+- No draggable crop frame or custom crop positioning.
 - No verified institution-specific preset library.
 - No DPI/PPI metadata editing or verification.
 - No account, saved workspace, cloud storage, or server-side processing.
