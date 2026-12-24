@@ -211,3 +211,11 @@ The branch and PR remain unmerged. No deployment, domain/DNS changes, production
 - Primary source register: `docs/REQUIREMENTS_SOURCE_REGISTER.md`. This is an evidence register, not an automated preset engine. A read-only original-file checker and versioned source database remain unimplemented.
 - Search-intent page set now includes the eight tool pages plus the requirements reference. Sitemap includes nine URLs including homepage (10 after requirements page); preview robots disallows crawling and metadata is noindex until a production domain is configured.
 - E2E coverage added for the official requirements page, its warning and source links. CI run for this final page/test update is pending.
+
+
+## Read-only requirements checker — 2026-12-24
+- Added `app/components/original-photo-checker.tsx` to `/requirements/`. It reads the selected original file's byte size, MIME type and decodable pixel dimensions in-browser without re-encoding or uploading it.
+- Supports read-only machine checks for UK digital passport size and minimum dimensions; US online renewal file size and listed MIME formats (HEIC/HEIF dimension decoding may be unavailable); Canada online renewal JPEG format, byte range, pixel bounds and portrait 2:3 aspect ratio.
+- UK file format is deliberately marked not assessed because the cited GOV.UK page does not specify one. US pixel dimensions are not checked because the cited source does not state a numeric dimension rule.
+- Unedited-original status and photo-content requirements always remain NOT ASSESSED. File metadata cannot prove an image has not been edited; the checker cannot inspect face/head size, pose, background, lighting, photo age or acceptance.
+- A focused Playwright test has been added. Final CI and redeploy are pending.
