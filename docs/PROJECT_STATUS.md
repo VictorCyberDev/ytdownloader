@@ -123,3 +123,27 @@ Do not promote status without evidence.
 - Maintain HOLD / NO-GO for broad feature expansion and public launch pending real applicant/partner evidence.
 - No merge to main, production deployment, DNS change, paid service, or Providia production write was performed.
 - Immediate independent work continues on engineering correctness, competitor evidence, interview logistics and a pilot-ready protocol. Product UX, brand lock, SEO scale-out and monetization remain gated by validation.
+
+
+## Product engineering continuation — 2026-12-24
+
+### Implemented on `feat/mizelo-foundation`
+- Added optional maximum width/height controls to the workspace.
+- Worker scales images down proportionally to fit both bounds, does not upscale, and reports actual output dimensions.
+- Added original/prepared thumbnail previews for completed jobs.
+- Preview object URLs are tracked and released when a job is removed, the queue is cleared, or the page unmounts.
+- Added E2E coverage for resize dimensions, output preview rendering and preview URL cleanup.
+- Updated README, product requirements, known limitations and user guide.
+- Added `docs/TESTER_GUIDE.md` with a controlled test sequence and safe-data rules.
+
+### Verification status
+- Prior CI run 51636409103 passed the complete quality job (dependency audit, typecheck, production build, browser E2E and evidence upload).
+- New feature CI run 51637141040 is the relevant acceptance run for resize and preview changes. At the time of this update, dependency audit and typecheck passed; production build was running and browser tests had not yet started. Do not treat the new features as verified until that run finishes successfully.
+- No Firefox/Safari/iOS/Android cross-browser acceptance, accessibility audit, formal privacy audit, real-world participant testing or production deployment has been completed.
+
+### Tester-readiness status
+- Controlled internal testing is the next gate after the current CI run succeeds.
+- The tester guide is available at `docs/TESTER_GUIDE.md`.
+- Do not ask testers to upload identity documents, passport/visa photos, student records or other sensitive files. Use synthetic/non-sensitive samples.
+- MIZELO remains a working name; it is not trademark-cleared.
+- No main-branch merge or production deployment was performed.
