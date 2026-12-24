@@ -28,7 +28,7 @@ const sources = [
     title: "Digital passport photo — online renewal only",
     authority: "Immigration, Refugees and Citizenship Canada",
     rules: ["JPEG; portrait 3:2 aspect ratio", "1,200 × 1,800 px minimum; 3,000 × 4,500 px maximum (width × height)", "Between 200 KB and 5 MB", "Chin-to-crown measurement: 45%–50% of image height", "Original file must not be altered, cropped or edited"],
-    warning: "MIZELO's processing re-encodes and can resize/crop files. Do not use transformed output for this submission. A future read-only checker could verify some file properties, but not head measurements or final acceptance.",
+    warning: "MIZELO's processing re-encodes and can resize/crop files. Do not use transformed output for this submission. The read-only checker can assess file format, byte size, pixel dimensions and aspect ratio only. It cannot verify head measurements, prove the image is unedited or determine final acceptance.",
     url: "https://www.canada.ca/en/immigration-refugees-citizenship/services/canadian-passports/photos.html",
   },
 ];
