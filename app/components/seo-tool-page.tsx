@@ -7,7 +7,7 @@ export function SeoToolPage({ title, description, intro, sections, faqs, childre
   return <main className="seo-page">
     <div className="eyebrow">MIZELO IMAGE TOOLS</div>
     <h1>{title}</h1>
-    <p className="seo-lede">{intro}</p>
+    <p className="seo-lede">{intro}</p><p className="seo-summary">{description}</p>
     <a className="button button-primary" href="/#workspace">Open the image workspace <span aria-hidden="true">↗</span></a>
     {children}
     <section><h2>How it works</h2>{sections.map((item) => <article key={item.heading}><h3>{item.heading}</h3><p>{item.body}</p></article>)}</section>
