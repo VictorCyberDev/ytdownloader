@@ -357,3 +357,13 @@ test("official requirements reference identifies primary sources and prohibited 
   await expect(page.getByRole("link", { name: /Read the official source/ })).toHaveCount(3);
   await expect(page.getByText(/original, unedited photo/i)).toBeVisible();
 });
+
+
+test("read-only photo checker inspects original file metadata without transforming it", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium");
+  await page.goto("/requirements/");
+  await page.getByLabel("Choose original photo").setInputFiles({ name: "original.png", mimeType: "image/png", buffer: tinyPng });
+  await expect(page.getByText("Pixel width")).toBeVisible();
+  await expect(page.getByText("Unedited original")).toBeVisible();
+  await expect(page.getByText("Not assessed", { exact: true })).toBeVisible();
+});
