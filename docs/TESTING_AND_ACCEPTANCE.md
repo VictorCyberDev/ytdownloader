@@ -45,8 +45,8 @@ Status: TESTED — PARTIAL. At commit `0e13afe`, CI passed the dependency audit,
 
 ## Browser and privacy acceptance
 - [x] Chromium desktop (CI).
-- [ ] Firefox desktop (new CI project; run pending).
-- [ ] Safari desktop / WebKit (new CI project; run pending).
+- [x] Firefox desktop (CI run 51656931941).
+- [x] WebKit desktop (CI run 51656931941; physical Safari still pending).
 - [ ] Chrome Android.
 - [ ] Safari iOS.
 - [ ] Slow device and low-memory tests.
@@ -60,7 +60,7 @@ Status: TESTED — PARTIAL. At commit `0e13afe`, CI passed the dependency audit,
 - [x] CI typecheck passes.
 - [x] CI production build passes.
 - [x] Static export generated the home route in CI.
-- [ ] Lighthouse report captured from a real deployment.
+- [ ] Lighthouse report captured from the live Render preview.
 - [ ] Keyboard and screen-reader QA.
 - [x] Mobile Chromium viewport test has no horizontal overflow.
 - [ ] Full responsive layout review at 320, 375, 768, 1024 and 1440 CSS px.
@@ -78,3 +78,10 @@ No item may be marked TESTED or VERIFIED until evidence is attached to the relev
 - Implemented `app/components/requirements-check.tsx`, integrated into the workspace. Users can enter their own maximum size, minimum/maximum pixel dimensions and required format; each completed export is checked using actual output metadata.
 - Added an E2E acceptance case for passing size/format and a dimension attention result.
 - Added Firefox and WebKit Playwright projects plus an actual image-worker smoke test for both browsers. CI installs all three desktop engines. This is coverage being introduced, not yet a verified compatibility claim; inspect the resulting run before promoting status.
+
+
+## Cross-browser CI result — 2026-12-24
+- CI run `51656931941` passed end-to-end at commit `21b079b622bd6056ba2d9fc59ca422e0744df8b7`.
+- The job successfully completed dependency audit, typecheck, production build, Playwright browser installation, E2E and evidence upload.
+- Playwright projects include desktop Chromium, Pixel 7 Chromium emulation, Firefox and WebKit. This does not replace physical iOS/Android or real Safari device testing.
+- Render preview is live at https://mizelo-preview.onrender.com; privacy/network inspection and Lighthouse remain outstanding.
