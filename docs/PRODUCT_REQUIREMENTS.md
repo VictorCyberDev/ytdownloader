@@ -16,6 +16,8 @@ Status: initial scope defined; acceptance not yet verified.
 - Quick limits: 20, 50, 100 and 200 KB.
 - Custom maximum limit.
 - Quality preference.
+- Optional maximum width and height with aspect-ratio preservation; no upscaling.
+- Original and prepared preview thumbnails.
 - Actual output byte measurement.
 - Explicit failure when a target is not achieved.
 
@@ -50,8 +52,7 @@ Status: initial scope defined; acceptance not yet verified.
 - Individual and ZIP download.
 
 ## Not yet implemented
-- Resizing and cropping.
-- Before/after preview comparison.
+- Cropping and interactive crop positioning.
 - Verified institutional presets.
 - DPI metadata.
 - Dedicated lossless PNG optimization.
