@@ -42,5 +42,6 @@ This register records primary-source guidance reviewed for product safety. It is
 
 ## Current implementation status
 - MIZELO supports custom user-entered technical checks for byte size, pixel width/height and MIME format on prepared outputs.
-- It does not yet have a source-backed rules database, read-only original-file checker, face/head measurement, background/lighting analysis or DPI/PPI inspection.
+- `/requirements/` includes a read-only original-file checker for the limited measurable properties stated by the three listed authorities. Unedited status and image-content rules remain not assessed.
+- The source register is currently a small, manually reviewed set, not a scheduled or versioned rules database. Face/head measurement, background/lighting analysis and DPI/PPI inspection remain unimplemented.
 - None of the three passport sources above is currently exposed as a product preset because the product cannot yet preserve and validate the original photo as required.
