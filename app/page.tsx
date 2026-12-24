@@ -47,6 +47,8 @@ export default function Home() {
   const [targetKb, setTargetKb] = useState("100");
   const [format, setFormat] = useState<OutputFormat>("image/jpeg");
   const [jpegBackground, setJpegBackground] = useState("#ffffff");
+  const [maxWidth, setMaxWidth] = useState("");
+  const [maxHeight, setMaxHeight] = useState("");
   const [quality, setQuality] = useState(82);
   const [busy, setBusy] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -128,7 +130,7 @@ export default function Home() {
     };
     worker.addEventListener("message", onMessage);
     worker.addEventListener("error", onWorkerError, { once: true });
-    worker.postMessage({ id: job.id, file: job.file, outputType: format, targetBytes, quality: quality / 100, jpegBackground });
+    worker.postMessage({ id: job.id, file: job.file, outputType: format, targetBytes, quality: quality / 100, jpegBackground, maxWidth: maxWidth.trim() ? Number(maxWidth) : null, maxHeight: maxHeight.trim() ? Number(maxHeight) : null });
   });
 
   const processAll = async () => {
@@ -137,6 +139,12 @@ export default function Home() {
     const parsed = targetKb.trim() === "" ? null : Number(targetKb);
     if (parsed !== null && (!Number.isFinite(parsed) || parsed <= 0 || parsed > 102400)) {
       setNotice("Enter a valid maximum file size between 1 KB and 100 MB, or leave it blank.");
+      return;
+    }
+    const parsedWidth = maxWidth.trim() ? Number(maxWidth) : null;
+    const parsedHeight = maxHeight.trim() ? Number(maxHeight) : null;
+    if ((parsedWidth !== null && (!Number.isInteger(parsedWidth) || parsedWidth < 1 || parsedWidth > 12000)) || (parsedHeight !== null && (!Number.isInteger(parsedHeight) || parsedHeight < 1 || parsedHeight > 12000))) {
+      setNotice("Maximum dimensions must be whole numbers between 1 and 12,000 pixels.");
       return;
     }
     setBusy(true);
@@ -284,7 +292,11 @@ export default function Home() {
             <label className="field-label" htmlFor="target-size">Maximum file size <span>OPTIONAL</span></label>
             <div className="size-input-wrap"><input id="target-size" inputMode="decimal" type="number" min="1" max="102400" value={targetKb} onChange={(event) => setTargetKb(event.target.value)} /><span>KB</span></div>
             <div className="quick-sizes">{["20","50","100","200"].map((value) => <button key={value} className={targetKb === value ? "quick-size active" : "quick-size"} onClick={() => setTargetKb(value)}>{value} KB</button>)}</div>
-            <p className="field-help">Set a maximum, not an exact byte count. We measure the actual output.</p>
+            <p className="field-help">Set a maximum, not an exact byte count. We measure the actual output. 1 KB = 1,024 bytes.</p>
+            <div className="field-divider" />
+            <label className="field-label">Maximum dimensions <span>OPTIONAL · KEEP ASPECT RATIO</span></label>
+            <div className="dimension-inputs"><label className="size-input-wrap"><input aria-label="Maximum width in pixels" inputMode="numeric" type="number" min="1" max="12000" placeholder="Width" value={maxWidth} onChange={(event) => setMaxWidth(event.target.value)} /><span>px W</span></label><label className="size-input-wrap"><input aria-label="Maximum height in pixels" inputMode="numeric" type="number" min="1" max="12000" placeholder="Height" value={maxHeight} onChange={(event) => setMaxHeight(event.target.value)} /><span>px H</span></label></div>
+            <p className="field-help">The image is scaled down to fit within both limits. It is never enlarged or stretched. Leave both blank to keep original dimensions.</p>
             <div className="field-divider" />
             <label className="field-label" htmlFor="format">Output format</label>
             <select id="format" className="select-input" value={format} onChange={(event) => setFormat(event.target.value as OutputFormat)}><option value="image/jpeg">JPEG — smaller photos</option><option value="image/webp">WebP — modern web</option><option value="image/png">PNG — transparency</option></select>
