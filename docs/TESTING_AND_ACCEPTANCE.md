@@ -85,3 +85,9 @@ No item may be marked TESTED or VERIFIED until evidence is attached to the relev
 - The job successfully completed dependency audit, typecheck, production build, Playwright browser installation, E2E and evidence upload.
 - Playwright projects include desktop Chromium, Pixel 7 Chromium emulation, Firefox and WebKit. This does not replace physical iOS/Android or real Safari device testing.
 - Render preview is live at https://mizelo-preview.onrender.com; privacy/network inspection and Lighthouse remain outstanding.
+
+
+## Read-only requirements checker test — 2026-12-24
+- Added an E2E test for the source-linked `/requirements/` page and read-only original photo metadata inspection.
+- Test uploads a generated PNG fixture to the checker and verifies pixel-dimension and unedited-original status rows appear.
+- CI run 51663890844 has completed dependency audit, typecheck, production build and browser installation; browser E2E is running. Do not mark this new test verified until it finishes.
