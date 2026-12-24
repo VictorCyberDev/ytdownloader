@@ -176,8 +176,13 @@ export default function Home() {
     const anchor = document.createElement("a");
     anchor.href = url;
     anchor.download = job.outputName;
+    document.body.appendChild(anchor);
     anchor.click();
-    URL.revokeObjectURL(url);
+    anchor.remove();
+    // Do not revoke synchronously: some browsers start consuming the Blob URL
+    // after the click handler returns. The browser releases it on page teardown
+    // if the user leaves before this conservative cleanup window.
+    window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
   };
 
   const downloadZip = async () => {
@@ -200,8 +205,10 @@ export default function Home() {
       const anchor = document.createElement("a");
       anchor.href = url;
       anchor.download = "mizelo-prepared-images.zip";
+      document.body.appendChild(anchor);
       anchor.click();
-      URL.revokeObjectURL(url);
+      anchor.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 60_000);
     } catch {
       setNotice("ZIP creation failed. You can still download completed files individually.");
     } finally {
