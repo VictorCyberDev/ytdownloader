@@ -312,3 +312,18 @@ test("checks prepared output against user-supplied technical requirements", asyn
   await expect(page.getByText("Minimum width: Needs attention")).toBeVisible();
   await expect(page.getByText("Format: Passed")).toBeVisible();
 });
+
+ 
+test("runs the real image-processing worker in every supported desktop browser", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile-chromium");
+  await page.goto("/");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "cross-browser.png",
+    mimeType: "image/png",
+    buffer: tinyPng,
+  });
+  await page.getByRole("button", { name: /Prepare images/ }).click();
+  await expect(page.getByText("Prepared", { exact: true })).toBeVisible({ timeout: 30_000 });
+  await expect(page.locator(".output-thumb img")).toHaveCount(1);
+  await expect(page.getByText("2 × 2", { exact: true })).toBeVisible();
+});
