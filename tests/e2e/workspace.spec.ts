@@ -347,3 +347,13 @@ test("search-intent landing pages render unique headings and link to the prepara
     await expect(page.getByRole("link", { name: /Open the image workspace/ })).toHaveAttribute("href", "/#workspace");
   }
 });
+
+
+test("official requirements reference identifies primary sources and prohibited transformations", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name === "mobile-chromium");
+  await page.goto("/requirements/");
+  await expect(page.getByRole("heading", { level: 1, name: "Official photo requirements" })).toBeVisible();
+  await expect(page.getByText(/do not edit these passport photos with MIZELO/i)).toBeVisible();
+  await expect(page.getByRole("link", { name: /Read the official source/ })).toHaveCount(3);
+  await expect(page.getByText(/original, unedited photo/i)).toBeVisible();
+});
