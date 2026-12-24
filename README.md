@@ -13,11 +13,13 @@ A browser-first image preparation platform focused on measurable file requiremen
 - JPEG, PNG and WebP output where browser encoders support it.
 - Browser Worker image processing.
 - Actual output byte measurement.
+- Optional maximum width/height resizing with aspect-ratio preservation and no upscaling.
+- Original/prepared thumbnail comparison in the queue.
 - Batch queue with per-file status and retry after processing errors.
 - Individual downloads and ZIP export.
 - 30-file queue, 30 MB per-input cap, 40 MP/12,000 px decoded image guard, 100 MB ZIP cap.
 
-This is an early implementation slice, not a release-ready product. Resizing, cropping, visual before/after comparison, institution presets, full browser compatibility, privacy verification and SEO landing pages remain outstanding.
+This is an early implementation slice, not a release-ready product. Cropping, institution presets, full browser compatibility, privacy verification and SEO landing pages remain outstanding. Resizing and local before/after previews are implemented on the feature branch and require CI acceptance.
 
 ## Development
 
