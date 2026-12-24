@@ -147,3 +147,10 @@ Do not promote status without evidence.
 - Do not ask testers to upload identity documents, passport/visa photos, student records or other sensitive files. Use synthetic/non-sensitive samples.
 - MIZELO remains a working name; it is not trademark-cleared.
 - No main-branch merge or production deployment was performed.
+
+
+### Additional image operations — 2026-12-24
+- Added optional center-crop ratios: 1:1, 4:3, 3:2 and 16:9. The crop is centered, and the prepared preview shows the resulting composition.
+- Crop occurs before bounded resizing; maximum dimensions are applied to the cropped image and the output is never enlarged.
+- Added a Playwright E2E case that checks a square fixture becomes 2 × 1 under a 16:9 center crop.
+- CI run 51637396653 is running against the current crop implementation and updated tester guide. Do not claim crop acceptance until the browser test passes.
