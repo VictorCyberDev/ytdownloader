@@ -45,8 +45,8 @@ Status: TESTED — PARTIAL. At commit `0e13afe`, CI passed the dependency audit,
 
 ## Browser and privacy acceptance
 - [x] Chromium desktop (CI).
-- [ ] Firefox desktop.
-- [ ] Safari desktop.
+- [ ] Firefox desktop (new CI project; run pending).
+- [ ] Safari desktop / WebKit (new CI project; run pending).
 - [ ] Chrome Android.
 - [ ] Safari iOS.
 - [ ] Slow device and low-memory tests.
@@ -72,3 +72,9 @@ No item may be marked TESTED or VERIFIED until evidence is attached to the relev
 - Preview URL cleanup implementation is committed; focused removal test added. CI run 51236011646 passed dependency audit, typecheck and production build. Browser tests are pending final rerun.
 - JPEG background color selector and Worker wiring are committed. The first pixel-output test failed because the Playwright test changed a controlled color input without React's native value setter; this was a test-driver issue, not yet proof of a product defect. The test now uses the native setter and asserts the controlled value before processing. Rerun 51236186139 is queued.
 - Do not mark either remediation VERIFIED until the corrected browser run passes and artifacts are inspected.
+
+
+## Requirements validation update — 2026-12-24
+- Implemented `app/components/requirements-check.tsx`, integrated into the workspace. Users can enter their own maximum size, minimum/maximum pixel dimensions and required format; each completed export is checked using actual output metadata.
+- Added an E2E acceptance case for passing size/format and a dimension attention result.
+- Added Firefox and WebKit Playwright projects plus an actual image-worker smoke test for both browsers. CI installs all three desktop engines. This is coverage being introduced, not yet a verified compatibility claim; inspect the resulting run before promoting status.
