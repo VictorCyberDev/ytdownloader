@@ -195,3 +195,12 @@ Do not promote status without evidence.
 
 ### Release state
 The branch and PR remain unmerged. No deployment, domain/DNS changes, production release or paid infrastructure was performed. The project is not yet a production-ready public product.
+
+
+## Delivery checkpoint — 2026-12-24
+
+- Latest complete CI run: `51656931941`, commit `21b079b622bd6056ba2d9fc59ca422e0744df8b7`. Dependency audit, TypeScript, production build, Playwright browser installation, browser E2E and evidence upload all passed. The Playwright project matrix includes Chromium desktop, Pixel 7 Chromium, Firefox and WebKit. This is automated emulation/engine coverage, not physical-device acceptance.
+- Created a public static preview on Render from `feat/mizelo-foundation`: https://mizelo-preview.onrender.com. Service `srv-dcmo4p4ipgvc739rcs2g`; deployment `dep-dcmo4pcipgvc739rcsg0` is LIVE at commit `21b079b622bd6056ba2d9fc59ca422e0744df8b7`. Auto-deploy follows the feature branch. No custom domain or DNS change.
+- PR #1 is open, draft and unmerged. No production branch merge.
+- Do not claim physical iOS/Android QA, independent privacy certification, accessibility audit, or verified institutional acceptance.
+- Remaining product scope: verified source-backed institutional rules library; interactive freehand crop (current preset crop is center-only); DPI/PPI metadata support; dedicated lossless PNG optimization; cancellation of the currently executing file (queue-level stop is not implemented); additional format/error/memory stress matrix; human usability interviews; privacy/network review of the live preview; accessibility and performance audit; SEO route implementation and search validation.
