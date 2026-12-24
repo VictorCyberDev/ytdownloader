@@ -9,7 +9,7 @@ Last updated: 2026-12-24
 - Compression, conversion, bounded resizing, center-crop presets, before/after previews and custom requirements checks are implemented and covered by the current CI run.
 - Crop positioning is center-only; freehand/draggable crop is not implemented.
 - No dedicated lossless PNG optimization.
-- No verified institution preset library.
+- No full verified institution rules database or automatic update/revalidation pipeline.
 - No DPI/PPI metadata writing or verification.
 - Queue-level stop/cancellation of the current image is not implemented; no detailed per-file progress percentage.
 - No image-size/quality guarantee for every input; impossible targets must fail.
@@ -28,3 +28,9 @@ Technical file validation does not establish official photo acceptability. Some 
 - Physical iOS/Android testing, low-memory testing, accessibility audit and Lighthouse/Core Web Vitals report.
 - Full SEO page implementation and search-intent validation.
 - Real user interviews and product-market evidence.
+
+
+## Read-only checker limitations
+- Only file size, MIME type, decoded pixel dimensions and (for Canada) aspect ratio are machine-checked.
+- The checker cannot prove the file is unedited, inspect face/head dimensions, assess background, pose, lighting, photo age or guarantee acceptance.
+- HEIC/HEIF dimension decoding depends on browser support. The US checker may mark dimensions not assessed.
