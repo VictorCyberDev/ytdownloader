@@ -219,3 +219,9 @@ The branch and PR remain unmerged. No deployment, domain/DNS changes, production
 - UK file format is deliberately marked not assessed because the cited GOV.UK page does not specify one. US pixel dimensions are not checked because the cited source does not state a numeric dimension rule.
 - Unedited-original status and photo-content requirements always remain NOT ASSESSED. File metadata cannot prove an image has not been edited; the checker cannot inspect face/head size, pose, background, lighting, photo age or acceptance.
 - A focused Playwright test has been added. Final CI and redeploy are pending.
+
+
+## Final checker acceptance — 2026-12-24
+- CI run `51663979153` passed at commit `d7f3925d4800f55f38b23285dff8297e5a1af105`, including dependency audit, TypeScript, production build, Chromium/Firefox/WebKit browser installation, Playwright E2E and evidence upload. This includes the read-only checker test, requirements source page and SEO route tests.
+- The Render preview was subsequently deployed at commit `0cbedb71624ab7946af5384ca1bf6a94c264b96c` and is LIVE. The live requirements page HTML was inspected and the read-only checker is present.
+- Preview robots.txt disallows crawling; sitemap.xml contains the intended static routes. Search indexing remains disabled until a production domain is configured.
