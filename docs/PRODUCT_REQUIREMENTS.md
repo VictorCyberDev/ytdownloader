@@ -52,6 +52,12 @@ Status: initial scope defined; acceptance not yet verified.
 - Sequential batch processing.
 - Individual and ZIP download.
 
+## Requirements validation (implemented; CI pending)
+- Custom user-entered technical rules for maximum bytes, minimum/maximum width and height, and required output format.
+- Per-file Passed / Needs attention / Not assessed outcomes based on actual exported Blob bytes, MIME type and output dimensions.
+- Explicit disclaimer: DPI, image content, identity, photo background suitability and portal acceptance are not assessed.
+- No unverified institutional presets are shown as official.
+
 ## Not yet implemented
 - Interactive crop positioning and a draggable crop frame.
 - Verified institutional presets.
