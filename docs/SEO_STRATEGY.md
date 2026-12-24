@@ -1,6 +1,6 @@
 # SEO strategy
 
-Status: initial framework. Keyword clusters are directional and must be expanded with country-specific SERP research.
+Status: eight intent-specific static pages implemented on the feature branch; indexing remains disabled until a production domain is configured. Search demand and SERP fit still require validation.
 
 ## Strategic principle
 Create a page only when it serves a distinct search intent and has a working tool or unique explanatory value. Do not mass-generate near-identical pages for every size variant.
@@ -15,6 +15,8 @@ Create a page only when it serves a distinct search intent and has a working too
 - /resize-image/
 - /image-format-converter/
 - /batch-image-compressor/
+
+Implemented pages: image compressor, 20 KB, 50 KB, 100 KB, 200 KB, resize, format converter and batch compressor. Each has distinct title, description, explanatory content and FAQs, and links into the working workspace. Pages are not indexed on the preview. Add real search data and conversion measurement only after consent and analytics policy are approved.
 
 ## Page acceptance
 - Unique title and meta description.
