@@ -53,6 +53,11 @@ npm run test:e2e
 - `fflate` for client-side ZIP creation.
 - No account, database, image storage or processing API in MVP.
 
+## Search and requirements pages
+- `/image-compressor/`, `/compress-image-to-20kb/`, `/compress-image-to-50kb/`, `/compress-image-to-100kb/`, `/compress-image-to-200kb/`
+- `/resize-image/`, `/image-format-converter/`, `/batch-image-compressor/`
+- `/requirements/` — source-linked UK, US and Canada digital passport-photo reference with explicit unedited-original warnings.
+
 ## Project documents
 See `docs/` for product requirements, research, architecture, privacy, testing, SEO, growth and release status. Controlled tester instructions: `docs/TESTER_GUIDE.md`.
 
