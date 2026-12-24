@@ -17,6 +17,7 @@ Status: initial scope defined; acceptance not yet verified.
 - Custom maximum limit.
 - Quality preference.
 - Optional maximum width and height with aspect-ratio preservation; no upscaling.
+- Optional center crop to 1:1, 4:3, 3:2 and 16:9 ratios.
 - Original and prepared preview thumbnails.
 - Actual output byte measurement.
 - Explicit failure when a target is not achieved.
@@ -52,7 +53,7 @@ Status: initial scope defined; acceptance not yet verified.
 - Individual and ZIP download.
 
 ## Not yet implemented
-- Cropping and interactive crop positioning.
+- Interactive crop positioning and a draggable crop frame.
 - Verified institutional presets.
 - DPI metadata.
 - Dedicated lossless PNG optimization.
