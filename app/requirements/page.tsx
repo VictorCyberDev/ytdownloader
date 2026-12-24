@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OriginalPhotoChecker } from "../components/original-photo-checker";
 
 export const metadata: Metadata = {
   title: "Official Photo Requirements Reference",
@@ -38,6 +39,7 @@ export default function RequirementsPage() {
     <h1>Official photo requirements</h1>
     <p className="seo-lede">Selected digital passport-photo rules from official government sources. These requirements are not interchangeable across countries or application types.</p>
     <div className="requirements-warning"><strong>Important: do not edit these passport photos with MIZELO.</strong><p>The authorities below require original, unaltered photos for the listed digital workflows. MIZELO's current preparation process re-encodes images, so its output may violate those rules. This page is an information reference, not a compliance check.</p></div>
+    <OriginalPhotoChecker />
     {sources.map((source) => <article className="requirement-source" key={source.country}>
       <span className="requirement-country">{source.country}</span>
       <h2>{source.title}</h2>
