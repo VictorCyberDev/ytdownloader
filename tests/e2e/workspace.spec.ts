@@ -74,6 +74,7 @@ test("prepares a real image and offers individual and ZIP downloads", async ({ p
   await expect(page.getByText("tiny.png", { exact: true })).toHaveCount(2);
   await page.getByRole("button", { name: /Prepare images/ }).click();
   await expect(page.getByText("Prepared", { exact: true })).toHaveCount(2, { timeout: 30_000 });
+  await expect(page.locator(".output-thumb img")).toHaveCount(2);
 
   const individualDownload = page.waitForEvent("download");
   await page.getByRole("button", { name: /Download ↓/ }).first().click();
@@ -251,4 +252,29 @@ test("resizes within maximum dimensions without changing aspect ratio", async ({
   await page.getByRole("button", { name: /Prepare images/ }).click();
   await expect(page.getByText("Prepared", { exact: true })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText("1 × 1", { exact: true })).toBeVisible();
+});
+
+
+test("releases original and prepared preview URLs when the queue is cleared", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium");
+  await page.addInitScript(() => {
+    const state = window as typeof window & { __revokedUrls: string[] };
+    state.__revokedUrls = [];
+    const original = URL.revokeObjectURL.bind(URL);
+    URL.revokeObjectURL = (url: string) => {
+      state.__revokedUrls.push(url);
+      original(url);
+    };
+  });
+  await page.goto("/");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "clear-preview.png",
+    mimeType: "image/png",
+    buffer: tinyPng,
+  });
+  await page.getByRole("button", { name: /Prepare images/ }).click();
+  await expect(page.getByText("Prepared", { exact: true })).toBeVisible({ timeout: 30_000 });
+  await page.getByRole("button", { name: "Clear all" }).click();
+  const revoked = await page.evaluate(() => (window as typeof window & { __revokedUrls: string[] }).__revokedUrls);
+  expect(revoked).toHaveLength(2);
 });
