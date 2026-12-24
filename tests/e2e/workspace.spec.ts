@@ -365,5 +365,5 @@ test("read-only photo checker inspects original file metadata without transformi
   await page.getByLabel("Choose original photo").setInputFiles({ name: "original.png", mimeType: "image/png", buffer: tinyPng });
   await expect(page.getByText("Pixel width")).toBeVisible();
   await expect(page.getByText("Unedited original")).toBeVisible();
-  await expect(page.getByText("Not assessed", { exact: true })).toBeVisible();
+  await expect(page.getByText("Not assessed", { exact: true }).first()).toBeVisible();
 });
