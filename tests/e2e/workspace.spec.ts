@@ -93,30 +93,41 @@ test("prepares a real image and offers individual and ZIP downloads", async ({ p
   expect(archive["tiny-mizelo-2.jpg"].length).toBeGreaterThan(0);
 });
 
-test("does not send image contents to a network endpoint", async ({ page }, testInfo) => {
-  const nonReadRequests: string[] = [];
-  const filenameRequests: string[] = [];
-  page.on("request", (request) => {
-    if (!["GET", "HEAD", "OPTIONS"].includes(request.method())) {
-      nonReadRequests.push(request.method() + " " + request.url());
-    }
-    if (request.url().includes("tiny.png")) filenameRequests.push(request.url());
-    const body = request.postDataBuffer();
-    if (body?.includes(Buffer.from("tiny.png"))) filenameRequests.push("request body contains filename");
-  });
-
+test("does not transmit image bytes, filename, or metadata during local processing", async ({ page }, testInfo) => {
   test.skip(testInfo.project.name !== "chromium");
+  const outbound: Array<{ url: string; method: string; body: Buffer | null; resourceType: string }> = [];
+  const websocketUrls: string[] = [];
+  page.on("request", (request) => {
+    outbound.push({
+      url: request.url(),
+      method: request.method(),
+      body: request.postDataBuffer(),
+      resourceType: request.resourceType(),
+    });
+  });
+  page.on("websocket", (socket) => websocketUrls.push(socket.url()));
+
   await page.goto("/");
   await page.locator('input[type="file"]').setInputFiles({
-    name: "tiny.png",
+    name: "private-local-fixture-unique.png",
     mimeType: "image/png",
     buffer: tinyPng,
   });
   await page.getByRole("button", { name: /Prepare images/ }).click();
   await expect(page.getByText("Prepared", { exact: true })).toBeVisible({ timeout: 30_000 });
 
-  expect(nonReadRequests).toEqual([]);
-  expect(filenameRequests).toEqual([]);
+  const pngSignature = Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]);
+  for (const request of outbound) {
+    expect(request.url).not.toContain("private-local-fixture-unique.png");
+    expect(request.url).not.toContain(pngSignature.toString("base64"));
+    if (request.body) {
+      expect(request.body.includes(pngSignature)).toBe(false);
+      expect(request.body.includes(tinyPng)).toBe(false);
+      expect(request.body.includes(Buffer.from("private-local-fixture-unique.png"))).toBe(false);
+    }
+  }
+  expect(websocketUrls).toEqual([]);
+  expect(outbound.filter((request) => request.method !== "GET" && request.method !== "HEAD" && request.method !== "OPTIONS")).toEqual([]);
 });
 
 test("keeps the workspace within a mobile viewport", async ({ page }, testInfo) => {
