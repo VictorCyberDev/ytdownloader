@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { CSSProperties, useMemo, useState } from "react";
 
 type PreparedImage = {
   id: string;
@@ -79,4 +79,4 @@ export function RequirementsCheck({ images }: { images: PreparedImage[] }) {
   );
 }
 
-const fieldStyle: React.CSSProperties = { display: "block", width: "100%", marginTop: 6, padding: "10px 11px", border: "1px solid #e1e5ec", borderRadius: 8, background: "#fff", color: "#171b25", font: "inherit", fontSize: 12 };
+const fieldStyle: CSSProperties = { display: "block", width: "100%", marginTop: 6, padding: "10px 11px", border: "1px solid #e1e5ec", borderRadius: 8, background: "#fff", color: "#171b25", font: "inherit", fontSize: 12 };
