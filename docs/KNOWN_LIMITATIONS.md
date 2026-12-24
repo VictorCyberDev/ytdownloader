@@ -9,7 +9,8 @@ Last updated: 2026-12-23
 - No domain has been selected or configured.
 - The working brand name MIZELO is not trademark-cleared.
 - Image compression and format conversion are scaffolded but not runtime-verified.
-- Image resizing, cropping and exact dimensions are not implemented.
+- Bounded image resizing is implemented on the feature branch; CI acceptance is pending.
+- Cropping and interactive crop positioning are not implemented.
 - No dedicated lossless PNG optimization.
 - No verified institution preset library.
 - No DPI/PPI metadata writing or verification.
