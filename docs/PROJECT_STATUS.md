@@ -138,7 +138,7 @@ Do not promote status without evidence.
 
 ### Verification status
 - Prior CI run 51636409103 passed the complete quality job (dependency audit, typecheck, production build, browser E2E and evidence upload).
-- New feature CI run 51637141040 is the relevant acceptance run for resize and preview changes. At the time of this update, dependency audit and typecheck passed; production build was running and browser tests had not yet started. Do not treat the new features as verified until that run finishes successfully.
+- New feature CI run 51637141040 completed successfully: dependency audit, TypeScript check, production build, Chromium installation, browser E2E tests and evidence upload all passed. The resize and preview changes are CI-verified in Chromium; this does not substitute for manual usability or cross-browser testing.
 - No Firefox/Safari/iOS/Android cross-browser acceptance, accessibility audit, formal privacy audit, real-world participant testing or production deployment has been completed.
 
 ### Tester-readiness status
