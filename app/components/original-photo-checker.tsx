@@ -6,7 +6,7 @@ type Profile = "uk" | "us" | "ca";
 type Check = { label: string; status: "pass" | "attention" | "not-assessed"; detail: string };
 
 const profiles: Record<Profile, { name: string; minBytes: number; maxBytes: number; formats: string[]; minWidth?: number; maxWidth?: number; minHeight?: number; maxHeight?: number; aspect?: number }> = {
-  uk: { name: "United Kingdom — digital passport", minBytes: 50 * 1024, maxBytes: 10 * 1024 * 1024, formats: ["image/jpeg", "image/png"], minWidth: 600, minHeight: 750 },
+  uk: { name: "United Kingdom — digital passport", minBytes: 50 * 1024, maxBytes: 10 * 1024 * 1024, formats: [], minWidth: 600, minHeight: 750 },
   us: { name: "United States — online passport renewal", minBytes: 54 * 1024, maxBytes: 10 * 1024 * 1024, formats: ["image/jpeg", "image/png", "image/heic", "image/heif"] },
   ca: { name: "Canada — online passport renewal", minBytes: 200 * 1024, maxBytes: 5 * 1024 * 1024, formats: ["image/jpeg"], minWidth: 1200, maxWidth: 3000, minHeight: 1800, maxHeight: 4500, aspect: 2 / 3 },
 };
@@ -27,7 +27,7 @@ export function OriginalPhotoChecker() {
     const rule = profiles[profile];
     const results: Check[] = [];
     results.push({ label: "File size", status: file.size >= rule.minBytes && file.size <= rule.maxBytes ? "pass" : "attention", detail: size(file.size) + " / " + size(rule.minBytes) + "–" + size(rule.maxBytes) });
-    results.push({ label: "File format", status: rule.formats.includes(file.type) ? "pass" : "attention", detail: (file.type || "Unknown MIME type") + " / expected " + rule.formats.join(", ") });
+    results.push(rule.formats.length ? { label: "File format", status: rule.formats.includes(file.type) ? "pass" : "attention", detail: (file.type || "Unknown MIME type") + " / expected " + rule.formats.join(", ") } : { label: "File format", status: "not-assessed", detail: "The cited official page does not specify a digital file format." });
     try {
       const bitmap = await createImageBitmap(file);
       const width = bitmap.width;
