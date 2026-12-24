@@ -204,3 +204,10 @@ The branch and PR remain unmerged. No deployment, domain/DNS changes, production
 - PR #1 is open, draft and unmerged. No production branch merge.
 - Do not claim physical iOS/Android QA, independent privacy certification, accessibility audit, or verified institutional acceptance.
 - Remaining product scope: verified source-backed institutional rules library; interactive freehand crop (current preset crop is center-only); DPI/PPI metadata support; dedicated lossless PNG optimization; cancellation of the currently executing file (queue-level stop is not implemented); additional format/error/memory stress matrix; human usability interviews; privacy/network review of the live preview; accessibility and performance audit; SEO route implementation and search validation.
+
+
+## Requirements reference and SEO expansion — 2026-12-24
+- Added `/requirements/`, a source-linked reference page for selected UK, US and Canadian digital passport-photo workflows. It explicitly warns users not to run MIZELO's current re-encoding workflow for these use cases because the authorities require original/unaltered photos.
+- Primary source register: `docs/REQUIREMENTS_SOURCE_REGISTER.md`. This is an evidence register, not an automated preset engine. A read-only original-file checker and versioned source database remain unimplemented.
+- Search-intent page set now includes the eight tool pages plus the requirements reference. Sitemap includes nine URLs including homepage (10 after requirements page); preview robots disallows crawling and metadata is noindex until a production domain is configured.
+- E2E coverage added for the official requirements page, its warning and source links. CI run for this final page/test update is pending.
