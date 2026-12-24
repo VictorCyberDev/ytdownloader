@@ -293,3 +293,22 @@ test("center-crops to a selected aspect ratio before exporting", async ({ page }
   await expect(page.getByText("Prepared", { exact: true })).toBeVisible({ timeout: 30_000 });
   await expect(page.getByText("2 × 1", { exact: true })).toBeVisible();
 });
+
+
+test("checks prepared output against user-supplied technical requirements", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium");
+  await page.goto("/");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "requirements-check.png",
+    mimeType: "image/png",
+    buffer: tinyPng,
+  });
+  await page.getByRole("button", { name: /Prepare images/ }).click();
+  await expect(page.getByText("Prepared", { exact: true })).toBeVisible({ timeout: 30_000 });
+  await page.getByLabel("Validation maximum size in KB").fill("100");
+  await page.getByLabel("Validation minimum width").fill("3");
+  await page.getByLabel("Validation required format").selectOption("image/jpeg");
+  await expect(page.getByText("File size: Passed")).toBeVisible();
+  await expect(page.getByText("Minimum width: Needs attention")).toBeVisible();
+  await expect(page.getByText("Format: Passed")).toBeVisible();
+});
