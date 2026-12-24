@@ -205,3 +205,34 @@ test("revokes preview object URLs when a file is removed", async ({ page }, test
   const revoked = await page.evaluate(() => (window as typeof window & { __revokedUrls: string[] }).__revokedUrls);
   expect(revoked).toHaveLength(1);
 });
+
+test("keeps download object URLs alive until the browser has had time to consume them", async ({ page }, testInfo) => {
+  test.skip(testInfo.project.name !== "chromium");
+  await page.goto("/");
+  await page.locator('input[type="file"]').setInputFiles({
+    name: "download-lifecycle.png",
+    mimeType: "image/png",
+    buffer: tinyPng,
+  });
+  await page.getByRole("button", { name: /Prepare images/ }).click();
+  await expect(page.getByText("Prepared", { exact: true })).toBeVisible({ timeout: 30_000 });
+
+  await page.clock.install();
+  await page.evaluate(() => {
+    const state = window as typeof window & { __revokedDownloadUrls: string[] };
+    state.__revokedDownloadUrls = [];
+    const original = URL.revokeObjectURL.bind(URL);
+    URL.revokeObjectURL = (url: string) => {
+      state.__revokedDownloadUrls.push(url);
+      original(url);
+    };
+  });
+
+  const downloadPromise = page.waitForEvent("download");
+  await page.getByRole("button", { name: /Download ↓/ }).click();
+  await downloadPromise;
+  expect(await page.evaluate(() => (window as typeof window & { __revokedDownloadUrls: string[] }).__revokedDownloadUrls)).toEqual([]);
+
+  await page.clock.fastForward(60_000);
+  expect(await page.evaluate(() => (window as typeof window & { __revokedDownloadUrls: string[] }).__revokedDownloadUrls)).toHaveLength(1);
+});
