@@ -5,18 +5,25 @@ type RequestMessage = {
   targetBytes: number | null;
   quality: number;
   jpegBackground: string;
+  maxWidth: number | null;
+  maxHeight: number | null;
 };
 type ResponseMessage = { id: string; ok: boolean; blob?: Blob; width?: number; height?: number; error?: string };
 
 self.onmessage = async (event: MessageEvent<RequestMessage>) => {
-  const { id, file, outputType, targetBytes, quality, jpegBackground } = event.data;
+  const { id, file, outputType, targetBytes, quality, jpegBackground, maxWidth, maxHeight } = event.data;
   let bitmap: ImageBitmap | undefined;
   try {
     bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
     if (bitmap.width * bitmap.height > 40_000_000 || bitmap.width > 12_000 || bitmap.height > 12_000) {
       throw new Error("This image is too large to process safely in the current release. Try a smaller image.");
     }
-    const canvas = new OffscreenCanvas(bitmap.width, bitmap.height);
+    const requestedWidth = maxWidth && maxWidth > 0 ? maxWidth : bitmap.width;
+    const requestedHeight = maxHeight && maxHeight > 0 ? maxHeight : bitmap.height;
+    const scale = Math.min(1, requestedWidth / bitmap.width, requestedHeight / bitmap.height);
+    const outputWidth = Math.max(1, Math.round(bitmap.width * scale));
+    const outputHeight = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = new OffscreenCanvas(outputWidth, outputHeight);
     const context = canvas.getContext("2d", { alpha: outputType !== "image/jpeg" });
     if (!context) throw new Error("Your browser could not initialize the image processor.");
 
@@ -24,7 +31,7 @@ self.onmessage = async (event: MessageEvent<RequestMessage>) => {
       context.fillStyle = jpegBackground;
       context.fillRect(0, 0, canvas.width, canvas.height);
     }
-    context.drawImage(bitmap, 0, 0);
+    context.drawImage(bitmap, 0, 0, outputWidth, outputHeight);
 
     const encode = (q: number) => canvas.convertToBlob({ type: outputType, quality: q });
     let result: Blob;
@@ -52,7 +59,7 @@ self.onmessage = async (event: MessageEvent<RequestMessage>) => {
     }
 
     if (result.type !== outputType) throw new Error("The browser returned an unexpected image format.");
-    const response: ResponseMessage = { id, ok: true, blob: result, width: bitmap.width, height: bitmap.height };
+    const response: ResponseMessage = { id, ok: true, blob: result, width: outputWidth, height: outputHeight };
     self.postMessage(response);
   } catch (error) {
     const response: ResponseMessage = { id, ok: false, error: error instanceof Error ? error.message : "Image processing failed." };
