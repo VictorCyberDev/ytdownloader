@@ -19,7 +19,7 @@ A browser-first image preparation platform focused on measurable file requiremen
 - Individual downloads and ZIP export.
 - 30-file queue, 30 MB per-input cap, 40 MP/12,000 px decoded image guard, 100 MB ZIP cap.
 
-This is an early implementation slice, not a release-ready product. Institution presets, full browser compatibility, privacy verification and SEO landing pages remain outstanding. Resizing, center-crop ratios and local before/after previews are implemented on the feature branch and require CI acceptance.
+This is an early public preview, not a production release. The latest feature branch has passed automated CI across Chromium desktop, Pixel 7 emulation, Firefox and WebKit. Eight search-intent landing pages are implemented. Source-verified institutional rules, read-only original-file checking, DPI/PPI metadata, freehand crop, physical-device QA, privacy verification, accessibility and performance audits remain outstanding.
 
 ## Development
 
@@ -59,5 +59,10 @@ See `docs/` for product requirements, research, architecture, privacy, testing, 
 ## Important limitation
 Technical checks do not guarantee acceptance by a passport, visa, government or institutional portal. Some authorities prohibit editing or re-encoding photographs. MIZELO must not claim universal photo compliance.
 
+## Preview
+Public controlled preview: https://mizelo-preview.onrender.com
+
+Preview is deployed from `feat/mizelo-foundation`; its robots policy disallows indexing until `NEXT_PUBLIC_SITE_URL` is configured for the production domain. Do not use sensitive images or submit outputs to high-stakes portals.
+
 ## Status
-Repository work is on `feat/mizelo-foundation`. Production deployment and DNS changes have not been authorized or performed.
+Repository work is on `feat/mizelo-foundation`. PR #1 remains open and unmerged. No production deployment or DNS changes have been performed.
